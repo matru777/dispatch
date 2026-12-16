@@ -29,6 +29,15 @@ Use realistic fictional restaurants and menus and simulated participants initial
 - Report measured benchmark results and make scalability claims only when supported by measurements. Never fabricate results.
 - Use the existing Windows development environment. Prefer keeping project files and dependencies on the `E:` drive where practical.
 
+## Code readability and repository layout
+
+- Prioritize code a developer can independently read, debug, and modify. Prefer clear multiline control flow, descriptive names, focused functions, and useful type annotations. Extract helpers when they clarify a distinct step or remove real duplication.
+- Keep FastAPI startup and router registration in `app/main.py`. Group HTTP handlers in `app/api/`, business logic and its SQL in `app/services/`, Pydantic models in `app/schemas/`, and shared database, Redis, and cache infrastructure in `app/core/`.
+- Keep schema and setup under `database/`, automated tests under `tests/`, and benchmark or infrastructure probes under `experiments/`. Store benchmark results in `experiments/results/`. Keep project configuration at the root and use package imports and root-level module commands.
+- Format parameterized SQL so predicates and updates are easy to scan. Keep transaction boundaries, lock order, validation, timeout handling, and rollback behavior visible when refactoring.
+- Use short comments, generally one to five words, to identify meaningful workflow blocks. Add a brief explanation when the reason for a transaction boundary, lock, or other correctness requirement would be easy to miss. Let descriptive names and code explain routine syntax.
+- Update the [codebase guide](docs/CODEBASE_GUIDE.md) when files or execution flows move.
+
 ## Roadmap
 
 | Phase | Focus |
