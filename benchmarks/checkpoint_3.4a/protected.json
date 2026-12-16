@@ -1,0 +1,1911 @@
+{
+  "label": "protected",
+  "requests_per_trial": 100,
+  "warmup_requests": 10,
+  "artificial_loader_delay_seconds": 0.25,
+  "redis_version": "8.12.2",
+  "postgresql_version": "17.11 (Debian 17.11-1.pgdg13+2)",
+  "cache_ttl_seconds": 60,
+  "warmup": {
+    "postgresql_retrievals": 1,
+    "elapsed_seconds": 0.43153699999675155,
+    "throughput_requests_per_second": 23.172984008498172,
+    "median_ms": 408.5343499900773,
+    "p95_ms": 425.80710002221167,
+    "errors": 0,
+    "samples": [
+      {
+        "request": 1,
+        "status": 200,
+        "latency_ms": 326.89049997134134,
+        "valid": true
+      },
+      {
+        "request": 2,
+        "status": 200,
+        "latency_ms": 425.80710002221167,
+        "valid": true
+      },
+      {
+        "request": 3,
+        "status": 200,
+        "latency_ms": 420.3306999988854,
+        "valid": true
+      },
+      {
+        "request": 4,
+        "status": 200,
+        "latency_ms": 420.737000007648,
+        "valid": true
+      },
+      {
+        "request": 5,
+        "status": 200,
+        "latency_ms": 413.08039997238666,
+        "valid": true
+      },
+      {
+        "request": 6,
+        "status": 200,
+        "latency_ms": 408.66319998167455,
+        "valid": true
+      },
+      {
+        "request": 7,
+        "status": 200,
+        "latency_ms": 408.4054999984801,
+        "valid": true
+      },
+      {
+        "request": 8,
+        "status": 200,
+        "latency_ms": 405.339399992954,
+        "valid": true
+      },
+      {
+        "request": 9,
+        "status": 200,
+        "latency_ms": 399.9018999747932,
+        "valid": true
+      },
+      {
+        "request": 10,
+        "status": 200,
+        "latency_ms": 403.4321999642998,
+        "valid": true
+      }
+    ]
+  },
+  "trials": [
+    {
+      "postgresql_retrievals": 1,
+      "elapsed_seconds": 1.3473501999978907,
+      "throughput_requests_per_second": 74.2197537063167,
+      "median_ms": 938.8141999952495,
+      "p95_ms": 1308.0440000048839,
+      "errors": 0,
+      "samples": [
+        {
+          "request": 1,
+          "status": 200,
+          "latency_ms": 1327.138799999375,
+          "valid": true
+        },
+        {
+          "request": 2,
+          "status": 200,
+          "latency_ms": 1192.7170000271872,
+          "valid": true
+        },
+        {
+          "request": 3,
+          "status": 200,
+          "latency_ms": 1323.537699994631,
+          "valid": true
+        },
+        {
+          "request": 4,
+          "status": 200,
+          "latency_ms": 1182.0990000269376,
+          "valid": true
+        },
+        {
+          "request": 5,
+          "status": 200,
+          "latency_ms": 1332.919500011485,
+          "valid": true
+        },
+        {
+          "request": 6,
+          "status": 200,
+          "latency_ms": 1172.5027000065893,
+          "valid": true
+        },
+        {
+          "request": 7,
+          "status": 200,
+          "latency_ms": 1157.1949999779463,
+          "valid": true
+        },
+        {
+          "request": 8,
+          "status": 200,
+          "latency_ms": 1319.0914999577217,
+          "valid": true
+        },
+        {
+          "request": 9,
+          "status": 200,
+          "latency_ms": 1305.2163000102155,
+          "valid": true
+        },
+        {
+          "request": 10,
+          "status": 200,
+          "latency_ms": 1165.3469000011683,
+          "valid": true
+        },
+        {
+          "request": 11,
+          "status": 200,
+          "latency_ms": 1316.2655999767594,
+          "valid": true
+        },
+        {
+          "request": 12,
+          "status": 200,
+          "latency_ms": 1308.0440000048839,
+          "valid": true
+        },
+        {
+          "request": 13,
+          "status": 200,
+          "latency_ms": 1291.222599975299,
+          "valid": true
+        },
+        {
+          "request": 14,
+          "status": 200,
+          "latency_ms": 1304.928799974732,
+          "valid": true
+        },
+        {
+          "request": 15,
+          "status": 200,
+          "latency_ms": 1285.0593000184745,
+          "valid": true
+        },
+        {
+          "request": 16,
+          "status": 200,
+          "latency_ms": 1144.8732999851927,
+          "valid": true
+        },
+        {
+          "request": 17,
+          "status": 200,
+          "latency_ms": 1139.6496000234038,
+          "valid": true
+        },
+        {
+          "request": 18,
+          "status": 200,
+          "latency_ms": 1237.1775000356138,
+          "valid": true
+        },
+        {
+          "request": 19,
+          "status": 200,
+          "latency_ms": 1130.6863999925554,
+          "valid": true
+        },
+        {
+          "request": 20,
+          "status": 200,
+          "latency_ms": 1131.069099996239,
+          "valid": true
+        },
+        {
+          "request": 21,
+          "status": 200,
+          "latency_ms": 1230.7603000081144,
+          "valid": true
+        },
+        {
+          "request": 22,
+          "status": 200,
+          "latency_ms": 1115.6429999973625,
+          "valid": true
+        },
+        {
+          "request": 23,
+          "status": 200,
+          "latency_ms": 1119.0119999810122,
+          "valid": true
+        },
+        {
+          "request": 24,
+          "status": 200,
+          "latency_ms": 1108.1816999940202,
+          "valid": true
+        },
+        {
+          "request": 25,
+          "status": 200,
+          "latency_ms": 1108.9598999824375,
+          "valid": true
+        },
+        {
+          "request": 26,
+          "status": 200,
+          "latency_ms": 1240.039299998898,
+          "valid": true
+        },
+        {
+          "request": 27,
+          "status": 200,
+          "latency_ms": 1208.8887999998406,
+          "valid": true
+        },
+        {
+          "request": 28,
+          "status": 200,
+          "latency_ms": 1148.2513999799266,
+          "valid": true
+        },
+        {
+          "request": 29,
+          "status": 200,
+          "latency_ms": 1003.9801000384614,
+          "valid": true
+        },
+        {
+          "request": 30,
+          "status": 200,
+          "latency_ms": 988.6652000132017,
+          "valid": true
+        },
+        {
+          "request": 31,
+          "status": 200,
+          "latency_ms": 997.6899999892339,
+          "valid": true
+        },
+        {
+          "request": 32,
+          "status": 200,
+          "latency_ms": 984.8340000025928,
+          "valid": true
+        },
+        {
+          "request": 33,
+          "status": 200,
+          "latency_ms": 1128.4001999883913,
+          "valid": true
+        },
+        {
+          "request": 34,
+          "status": 200,
+          "latency_ms": 1126.3318000128493,
+          "valid": true
+        },
+        {
+          "request": 35,
+          "status": 200,
+          "latency_ms": 1106.7980999941938,
+          "valid": true
+        },
+        {
+          "request": 36,
+          "status": 200,
+          "latency_ms": 1113.5722000035457,
+          "valid": true
+        },
+        {
+          "request": 37,
+          "status": 200,
+          "latency_ms": 1103.1957999803126,
+          "valid": true
+        },
+        {
+          "request": 38,
+          "status": 200,
+          "latency_ms": 1109.7798999981023,
+          "valid": true
+        },
+        {
+          "request": 39,
+          "status": 200,
+          "latency_ms": 1100.635599985253,
+          "valid": true
+        },
+        {
+          "request": 40,
+          "status": 200,
+          "latency_ms": 1099.1041000233963,
+          "valid": true
+        },
+        {
+          "request": 41,
+          "status": 200,
+          "latency_ms": 1095.867600000929,
+          "valid": true
+        },
+        {
+          "request": 42,
+          "status": 200,
+          "latency_ms": 1098.0493999668397,
+          "valid": true
+        },
+        {
+          "request": 43,
+          "status": 200,
+          "latency_ms": 1091.1613999633119,
+          "valid": true
+        },
+        {
+          "request": 44,
+          "status": 200,
+          "latency_ms": 1084.6403000177816,
+          "valid": true
+        },
+        {
+          "request": 45,
+          "status": 200,
+          "latency_ms": 1058.4925000439398,
+          "valid": true
+        },
+        {
+          "request": 46,
+          "status": 200,
+          "latency_ms": 1029.3401000089943,
+          "valid": true
+        },
+        {
+          "request": 47,
+          "status": 200,
+          "latency_ms": 1014.8126999847591,
+          "valid": true
+        },
+        {
+          "request": 48,
+          "status": 200,
+          "latency_ms": 949.9343000352383,
+          "valid": true
+        },
+        {
+          "request": 49,
+          "status": 200,
+          "latency_ms": 937.2233999893069,
+          "valid": true
+        },
+        {
+          "request": 50,
+          "status": 200,
+          "latency_ms": 948.8969999947585,
+          "valid": true
+        },
+        {
+          "request": 51,
+          "status": 200,
+          "latency_ms": 940.4050000011921,
+          "valid": true
+        },
+        {
+          "request": 52,
+          "status": 200,
+          "latency_ms": 929.4548999750987,
+          "valid": true
+        },
+        {
+          "request": 53,
+          "status": 200,
+          "latency_ms": 909.420299984049,
+          "valid": true
+        },
+        {
+          "request": 54,
+          "status": 200,
+          "latency_ms": 759.0591000043787,
+          "valid": true
+        },
+        {
+          "request": 55,
+          "status": 200,
+          "latency_ms": 864.1152000054717,
+          "valid": true
+        },
+        {
+          "request": 56,
+          "status": 200,
+          "latency_ms": 748.0329999816604,
+          "valid": true
+        },
+        {
+          "request": 57,
+          "status": 200,
+          "latency_ms": 848.3190999832004,
+          "valid": true
+        },
+        {
+          "request": 58,
+          "status": 200,
+          "latency_ms": 748.9613000070676,
+          "valid": true
+        },
+        {
+          "request": 59,
+          "status": 200,
+          "latency_ms": 743.5124999610707,
+          "valid": true
+        },
+        {
+          "request": 60,
+          "status": 200,
+          "latency_ms": 829.3605999788269,
+          "valid": true
+        },
+        {
+          "request": 61,
+          "status": 200,
+          "latency_ms": 718.8131000148132,
+          "valid": true
+        },
+        {
+          "request": 62,
+          "status": 200,
+          "latency_ms": 715.6425999710336,
+          "valid": true
+        },
+        {
+          "request": 63,
+          "status": 200,
+          "latency_ms": 707.3365000542253,
+          "valid": true
+        },
+        {
+          "request": 64,
+          "status": 200,
+          "latency_ms": 843.0258000153117,
+          "valid": true
+        },
+        {
+          "request": 65,
+          "status": 200,
+          "latency_ms": 856.1395999859087,
+          "valid": true
+        },
+        {
+          "request": 66,
+          "status": 200,
+          "latency_ms": 849.5622000191361,
+          "valid": true
+        },
+        {
+          "request": 67,
+          "status": 200,
+          "latency_ms": 846.0255000391044,
+          "valid": true
+        },
+        {
+          "request": 68,
+          "status": 200,
+          "latency_ms": 825.8381000487134,
+          "valid": true
+        },
+        {
+          "request": 69,
+          "status": 200,
+          "latency_ms": 801.6808000393212,
+          "valid": true
+        },
+        {
+          "request": 70,
+          "status": 200,
+          "latency_ms": 722.9082999983802,
+          "valid": true
+        },
+        {
+          "request": 71,
+          "status": 200,
+          "latency_ms": 730.5952000315301,
+          "valid": true
+        },
+        {
+          "request": 72,
+          "status": 200,
+          "latency_ms": 588.0939000053331,
+          "valid": true
+        },
+        {
+          "request": 73,
+          "status": 200,
+          "latency_ms": 731.6232000011951,
+          "valid": true
+        },
+        {
+          "request": 74,
+          "status": 200,
+          "latency_ms": 712.8140999702737,
+          "valid": true
+        },
+        {
+          "request": 75,
+          "status": 200,
+          "latency_ms": 716.4385999785736,
+          "valid": true
+        },
+        {
+          "request": 76,
+          "status": 200,
+          "latency_ms": 563.3880000095814,
+          "valid": true
+        },
+        {
+          "request": 77,
+          "status": 200,
+          "latency_ms": 705.7567000156268,
+          "valid": true
+        },
+        {
+          "request": 78,
+          "status": 200,
+          "latency_ms": 693.3564999490045,
+          "valid": true
+        },
+        {
+          "request": 79,
+          "status": 200,
+          "latency_ms": 700.4120000055991,
+          "valid": true
+        },
+        {
+          "request": 80,
+          "status": 200,
+          "latency_ms": 699.6261000167578,
+          "valid": true
+        },
+        {
+          "request": 81,
+          "status": 200,
+          "latency_ms": 682.5930000049993,
+          "valid": true
+        },
+        {
+          "request": 82,
+          "status": 200,
+          "latency_ms": 679.7909999731928,
+          "valid": true
+        },
+        {
+          "request": 83,
+          "status": 200,
+          "latency_ms": 689.9980999878608,
+          "valid": true
+        },
+        {
+          "request": 84,
+          "status": 200,
+          "latency_ms": 691.3536000065506,
+          "valid": true
+        },
+        {
+          "request": 85,
+          "status": 200,
+          "latency_ms": 687.7225000062026,
+          "valid": true
+        },
+        {
+          "request": 86,
+          "status": 200,
+          "latency_ms": 679.5681999647059,
+          "valid": true
+        },
+        {
+          "request": 87,
+          "status": 200,
+          "latency_ms": 532.2363000013866,
+          "valid": true
+        },
+        {
+          "request": 88,
+          "status": 200,
+          "latency_ms": 530.2271999535151,
+          "valid": true
+        },
+        {
+          "request": 89,
+          "status": 200,
+          "latency_ms": 518.3527999906801,
+          "valid": true
+        },
+        {
+          "request": 90,
+          "status": 200,
+          "latency_ms": 672.2447000211105,
+          "valid": true
+        },
+        {
+          "request": 91,
+          "status": 200,
+          "latency_ms": 624.0312000154518,
+          "valid": true
+        },
+        {
+          "request": 92,
+          "status": 200,
+          "latency_ms": 519.2354000173509,
+          "valid": true
+        },
+        {
+          "request": 93,
+          "status": 200,
+          "latency_ms": 617.2604000312276,
+          "valid": true
+        },
+        {
+          "request": 94,
+          "status": 200,
+          "latency_ms": 511.4971000002697,
+          "valid": true
+        },
+        {
+          "request": 95,
+          "status": 200,
+          "latency_ms": 516.6789999930188,
+          "valid": true
+        },
+        {
+          "request": 96,
+          "status": 200,
+          "latency_ms": 512.2534999973141,
+          "valid": true
+        },
+        {
+          "request": 97,
+          "status": 200,
+          "latency_ms": 642.32359995367,
+          "valid": true
+        },
+        {
+          "request": 98,
+          "status": 200,
+          "latency_ms": 652.1308000083081,
+          "valid": true
+        },
+        {
+          "request": 99,
+          "status": 200,
+          "latency_ms": 635.8845999930054,
+          "valid": true
+        },
+        {
+          "request": 100,
+          "status": 200,
+          "latency_ms": 652.6033999980427,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "postgresql_retrievals": 1,
+      "elapsed_seconds": 0.9212610999820754,
+      "throughput_requests_per_second": 108.54686038729483,
+      "median_ms": 663.6701000097673,
+      "p95_ms": 861.1844999832101,
+      "errors": 0,
+      "samples": [
+        {
+          "request": 1,
+          "status": 200,
+          "latency_ms": 857.5615000445396,
+          "valid": true
+        },
+        {
+          "request": 2,
+          "status": 200,
+          "latency_ms": 877.0237999851815,
+          "valid": true
+        },
+        {
+          "request": 3,
+          "status": 200,
+          "latency_ms": 847.8117999620736,
+          "valid": true
+        },
+        {
+          "request": 4,
+          "status": 200,
+          "latency_ms": 841.0106999799609,
+          "valid": true
+        },
+        {
+          "request": 5,
+          "status": 200,
+          "latency_ms": 842.5279000075534,
+          "valid": true
+        },
+        {
+          "request": 6,
+          "status": 200,
+          "latency_ms": 846.4000999811105,
+          "valid": true
+        },
+        {
+          "request": 7,
+          "status": 200,
+          "latency_ms": 871.5768000110984,
+          "valid": true
+        },
+        {
+          "request": 8,
+          "status": 200,
+          "latency_ms": 850.6798000307754,
+          "valid": true
+        },
+        {
+          "request": 9,
+          "status": 200,
+          "latency_ms": 845.9361999994144,
+          "valid": true
+        },
+        {
+          "request": 10,
+          "status": 200,
+          "latency_ms": 845.3772999928333,
+          "valid": true
+        },
+        {
+          "request": 11,
+          "status": 200,
+          "latency_ms": 844.0771999885328,
+          "valid": true
+        },
+        {
+          "request": 12,
+          "status": 200,
+          "latency_ms": 833.4656999795698,
+          "valid": true
+        },
+        {
+          "request": 13,
+          "status": 200,
+          "latency_ms": 830.1296000136063,
+          "valid": true
+        },
+        {
+          "request": 14,
+          "status": 200,
+          "latency_ms": 861.1844999832101,
+          "valid": true
+        },
+        {
+          "request": 15,
+          "status": 200,
+          "latency_ms": 822.3733000340872,
+          "valid": true
+        },
+        {
+          "request": 16,
+          "status": 200,
+          "latency_ms": 867.6208999822848,
+          "valid": true
+        },
+        {
+          "request": 17,
+          "status": 200,
+          "latency_ms": 838.3640999672934,
+          "valid": true
+        },
+        {
+          "request": 18,
+          "status": 200,
+          "latency_ms": 844.5639000274241,
+          "valid": true
+        },
+        {
+          "request": 19,
+          "status": 200,
+          "latency_ms": 832.414600008633,
+          "valid": true
+        },
+        {
+          "request": 20,
+          "status": 200,
+          "latency_ms": 894.921200000681,
+          "valid": true
+        },
+        {
+          "request": 21,
+          "status": 200,
+          "latency_ms": 861.8958999868482,
+          "valid": true
+        },
+        {
+          "request": 22,
+          "status": 200,
+          "latency_ms": 813.8842000043951,
+          "valid": true
+        },
+        {
+          "request": 23,
+          "status": 200,
+          "latency_ms": 831.6187000018544,
+          "valid": true
+        },
+        {
+          "request": 24,
+          "status": 200,
+          "latency_ms": 803.3911000238732,
+          "valid": true
+        },
+        {
+          "request": 25,
+          "status": 200,
+          "latency_ms": 725.3415000159293,
+          "valid": true
+        },
+        {
+          "request": 26,
+          "status": 200,
+          "latency_ms": 711.3824000116438,
+          "valid": true
+        },
+        {
+          "request": 27,
+          "status": 200,
+          "latency_ms": 711.1198999918997,
+          "valid": true
+        },
+        {
+          "request": 28,
+          "status": 200,
+          "latency_ms": 706.1104999738745,
+          "valid": true
+        },
+        {
+          "request": 29,
+          "status": 200,
+          "latency_ms": 706.7898999666795,
+          "valid": true
+        },
+        {
+          "request": 30,
+          "status": 200,
+          "latency_ms": 697.1392999985255,
+          "valid": true
+        },
+        {
+          "request": 31,
+          "status": 200,
+          "latency_ms": 699.7077999985777,
+          "valid": true
+        },
+        {
+          "request": 32,
+          "status": 200,
+          "latency_ms": 694.9920000042766,
+          "valid": true
+        },
+        {
+          "request": 33,
+          "status": 200,
+          "latency_ms": 689.4598999642767,
+          "valid": true
+        },
+        {
+          "request": 34,
+          "status": 200,
+          "latency_ms": 692.6244999631308,
+          "valid": true
+        },
+        {
+          "request": 35,
+          "status": 200,
+          "latency_ms": 699.1046000039205,
+          "valid": true
+        },
+        {
+          "request": 36,
+          "status": 200,
+          "latency_ms": 672.0418000477366,
+          "valid": true
+        },
+        {
+          "request": 37,
+          "status": 200,
+          "latency_ms": 696.5099000371993,
+          "valid": true
+        },
+        {
+          "request": 38,
+          "status": 200,
+          "latency_ms": 683.4796000039205,
+          "valid": true
+        },
+        {
+          "request": 39,
+          "status": 200,
+          "latency_ms": 671.8130999943241,
+          "valid": true
+        },
+        {
+          "request": 40,
+          "status": 200,
+          "latency_ms": 673.026199976448,
+          "valid": true
+        },
+        {
+          "request": 41,
+          "status": 200,
+          "latency_ms": 664.4233000115491,
+          "valid": true
+        },
+        {
+          "request": 42,
+          "status": 200,
+          "latency_ms": 682.4073999887332,
+          "valid": true
+        },
+        {
+          "request": 43,
+          "status": 200,
+          "latency_ms": 685.2184000308625,
+          "valid": true
+        },
+        {
+          "request": 44,
+          "status": 200,
+          "latency_ms": 656.6905999789014,
+          "valid": true
+        },
+        {
+          "request": 45,
+          "status": 200,
+          "latency_ms": 680.3145000012591,
+          "valid": true
+        },
+        {
+          "request": 46,
+          "status": 200,
+          "latency_ms": 653.3401000197046,
+          "valid": true
+        },
+        {
+          "request": 47,
+          "status": 200,
+          "latency_ms": 666.4439999731258,
+          "valid": true
+        },
+        {
+          "request": 48,
+          "status": 200,
+          "latency_ms": 677.0095000392757,
+          "valid": true
+        },
+        {
+          "request": 49,
+          "status": 200,
+          "latency_ms": 675.2903999877162,
+          "valid": true
+        },
+        {
+          "request": 50,
+          "status": 200,
+          "latency_ms": 662.9169000079855,
+          "valid": true
+        },
+        {
+          "request": 51,
+          "status": 200,
+          "latency_ms": 653.6918000201695,
+          "valid": true
+        },
+        {
+          "request": 52,
+          "status": 200,
+          "latency_ms": 660.2655000169761,
+          "valid": true
+        },
+        {
+          "request": 53,
+          "status": 200,
+          "latency_ms": 646.6093999915756,
+          "valid": true
+        },
+        {
+          "request": 54,
+          "status": 200,
+          "latency_ms": 679.0293999947608,
+          "valid": true
+        },
+        {
+          "request": 55,
+          "status": 200,
+          "latency_ms": 658.8331999955699,
+          "valid": true
+        },
+        {
+          "request": 56,
+          "status": 200,
+          "latency_ms": 659.7529000137001,
+          "valid": true
+        },
+        {
+          "request": 57,
+          "status": 200,
+          "latency_ms": 644.3381000426598,
+          "valid": true
+        },
+        {
+          "request": 58,
+          "status": 200,
+          "latency_ms": 637.6007999642752,
+          "valid": true
+        },
+        {
+          "request": 59,
+          "status": 200,
+          "latency_ms": 672.4659000174142,
+          "valid": true
+        },
+        {
+          "request": 60,
+          "status": 200,
+          "latency_ms": 678.9638999616727,
+          "valid": true
+        },
+        {
+          "request": 61,
+          "status": 200,
+          "latency_ms": 637.8327999846078,
+          "valid": true
+        },
+        {
+          "request": 62,
+          "status": 200,
+          "latency_ms": 656.2042000005022,
+          "valid": true
+        },
+        {
+          "request": 63,
+          "status": 200,
+          "latency_ms": 656.4912000321783,
+          "valid": true
+        },
+        {
+          "request": 64,
+          "status": 200,
+          "latency_ms": 644.6379999979399,
+          "valid": true
+        },
+        {
+          "request": 65,
+          "status": 200,
+          "latency_ms": 648.2433999772184,
+          "valid": true
+        },
+        {
+          "request": 66,
+          "status": 200,
+          "latency_ms": 645.5232999869622,
+          "valid": true
+        },
+        {
+          "request": 67,
+          "status": 200,
+          "latency_ms": 642.6121999975294,
+          "valid": true
+        },
+        {
+          "request": 68,
+          "status": 200,
+          "latency_ms": 644.1618999815546,
+          "valid": true
+        },
+        {
+          "request": 69,
+          "status": 200,
+          "latency_ms": 623.8830000511371,
+          "valid": true
+        },
+        {
+          "request": 70,
+          "status": 200,
+          "latency_ms": 639.7270999732427,
+          "valid": true
+        },
+        {
+          "request": 71,
+          "status": 200,
+          "latency_ms": 637.3652999754995,
+          "valid": true
+        },
+        {
+          "request": 72,
+          "status": 200,
+          "latency_ms": 635.0757000036538,
+          "valid": true
+        },
+        {
+          "request": 73,
+          "status": 200,
+          "latency_ms": 637.4930999591015,
+          "valid": true
+        },
+        {
+          "request": 74,
+          "status": 200,
+          "latency_ms": 627.0077000372112,
+          "valid": true
+        },
+        {
+          "request": 75,
+          "status": 200,
+          "latency_ms": 636.0009000054561,
+          "valid": true
+        },
+        {
+          "request": 76,
+          "status": 200,
+          "latency_ms": 611.9020000332966,
+          "valid": true
+        },
+        {
+          "request": 77,
+          "status": 200,
+          "latency_ms": 625.1516999909654,
+          "valid": true
+        },
+        {
+          "request": 78,
+          "status": 200,
+          "latency_ms": 618.0564999813214,
+          "valid": true
+        },
+        {
+          "request": 79,
+          "status": 200,
+          "latency_ms": 608.1922000157647,
+          "valid": true
+        },
+        {
+          "request": 80,
+          "status": 200,
+          "latency_ms": 624.9380999943241,
+          "valid": true
+        },
+        {
+          "request": 81,
+          "status": 200,
+          "latency_ms": 607.9459000029601,
+          "valid": true
+        },
+        {
+          "request": 82,
+          "status": 200,
+          "latency_ms": 610.8832000172697,
+          "valid": true
+        },
+        {
+          "request": 83,
+          "status": 200,
+          "latency_ms": 610.014800040517,
+          "valid": true
+        },
+        {
+          "request": 84,
+          "status": 200,
+          "latency_ms": 619.3623999715783,
+          "valid": true
+        },
+        {
+          "request": 85,
+          "status": 200,
+          "latency_ms": 602.9501999728382,
+          "valid": true
+        },
+        {
+          "request": 86,
+          "status": 200,
+          "latency_ms": 619.8513000272214,
+          "valid": true
+        },
+        {
+          "request": 87,
+          "status": 200,
+          "latency_ms": 601.4307999867015,
+          "valid": true
+        },
+        {
+          "request": 88,
+          "status": 200,
+          "latency_ms": 605.2023000083864,
+          "valid": true
+        },
+        {
+          "request": 89,
+          "status": 200,
+          "latency_ms": 604.4128999928944,
+          "valid": true
+        },
+        {
+          "request": 90,
+          "status": 200,
+          "latency_ms": 589.4019000115804,
+          "valid": true
+        },
+        {
+          "request": 91,
+          "status": 200,
+          "latency_ms": 585.9593999921344,
+          "valid": true
+        },
+        {
+          "request": 92,
+          "status": 200,
+          "latency_ms": 585.9821999911219,
+          "valid": true
+        },
+        {
+          "request": 93,
+          "status": 200,
+          "latency_ms": 601.3562000007369,
+          "valid": true
+        },
+        {
+          "request": 94,
+          "status": 200,
+          "latency_ms": 599.2612999980338,
+          "valid": true
+        },
+        {
+          "request": 95,
+          "status": 200,
+          "latency_ms": 597.0332000288181,
+          "valid": true
+        },
+        {
+          "request": 96,
+          "status": 200,
+          "latency_ms": 490.46500003896654,
+          "valid": true
+        },
+        {
+          "request": 97,
+          "status": 200,
+          "latency_ms": 597.976400051266,
+          "valid": true
+        },
+        {
+          "request": 98,
+          "status": 200,
+          "latency_ms": 594.1446999786422,
+          "valid": true
+        },
+        {
+          "request": 99,
+          "status": 200,
+          "latency_ms": 601.9110000343062,
+          "valid": true
+        },
+        {
+          "request": 100,
+          "status": 200,
+          "latency_ms": 583.5484000272118,
+          "valid": true
+        }
+      ]
+    },
+    {
+      "postgresql_retrievals": 1,
+      "elapsed_seconds": 0.9999815000337549,
+      "throughput_requests_per_second": 100.00185003085002,
+      "median_ms": 805.4455000092275,
+      "p95_ms": 930.9234999818727,
+      "errors": 0,
+      "samples": [
+        {
+          "request": 1,
+          "status": 200,
+          "latency_ms": 998.4608999802731,
+          "valid": true
+        },
+        {
+          "request": 2,
+          "status": 200,
+          "latency_ms": 985.95059994841,
+          "valid": true
+        },
+        {
+          "request": 3,
+          "status": 200,
+          "latency_ms": 889.8228000034578,
+          "valid": true
+        },
+        {
+          "request": 4,
+          "status": 200,
+          "latency_ms": 873.6867000116035,
+          "valid": true
+        },
+        {
+          "request": 5,
+          "status": 200,
+          "latency_ms": 878.9865000289865,
+          "valid": true
+        },
+        {
+          "request": 6,
+          "status": 200,
+          "latency_ms": 877.9474000330083,
+          "valid": true
+        },
+        {
+          "request": 7,
+          "status": 200,
+          "latency_ms": 879.6915999846533,
+          "valid": true
+        },
+        {
+          "request": 8,
+          "status": 200,
+          "latency_ms": 973.1796000269242,
+          "valid": true
+        },
+        {
+          "request": 9,
+          "status": 200,
+          "latency_ms": 854.6256999834441,
+          "valid": true
+        },
+        {
+          "request": 10,
+          "status": 200,
+          "latency_ms": 852.8883999679238,
+          "valid": true
+        },
+        {
+          "request": 11,
+          "status": 200,
+          "latency_ms": 861.229199974332,
+          "valid": true
+        },
+        {
+          "request": 12,
+          "status": 200,
+          "latency_ms": 886.0559999593534,
+          "valid": true
+        },
+        {
+          "request": 13,
+          "status": 200,
+          "latency_ms": 854.3538000085391,
+          "valid": true
+        },
+        {
+          "request": 14,
+          "status": 200,
+          "latency_ms": 885.3130000061356,
+          "valid": true
+        },
+        {
+          "request": 15,
+          "status": 200,
+          "latency_ms": 846.4864999987185,
+          "valid": true
+        },
+        {
+          "request": 16,
+          "status": 200,
+          "latency_ms": 845.2010999899358,
+          "valid": true
+        },
+        {
+          "request": 17,
+          "status": 200,
+          "latency_ms": 845.5446999869309,
+          "valid": true
+        },
+        {
+          "request": 18,
+          "status": 200,
+          "latency_ms": 959.5461999997497,
+          "valid": true
+        },
+        {
+          "request": 19,
+          "status": 200,
+          "latency_ms": 842.0110000297427,
+          "valid": true
+        },
+        {
+          "request": 20,
+          "status": 200,
+          "latency_ms": 839.9127000011504,
+          "valid": true
+        },
+        {
+          "request": 21,
+          "status": 200,
+          "latency_ms": 854.9014999880455,
+          "valid": true
+        },
+        {
+          "request": 22,
+          "status": 200,
+          "latency_ms": 835.2415999979712,
+          "valid": true
+        },
+        {
+          "request": 23,
+          "status": 200,
+          "latency_ms": 832.3048000456765,
+          "valid": true
+        },
+        {
+          "request": 24,
+          "status": 200,
+          "latency_ms": 837.5601000152528,
+          "valid": true
+        },
+        {
+          "request": 25,
+          "status": 200,
+          "latency_ms": 830.9001000015996,
+          "valid": true
+        },
+        {
+          "request": 26,
+          "status": 200,
+          "latency_ms": 853.1972000491805,
+          "valid": true
+        },
+        {
+          "request": 27,
+          "status": 200,
+          "latency_ms": 823.445099988021,
+          "valid": true
+        },
+        {
+          "request": 28,
+          "status": 200,
+          "latency_ms": 823.4037000220269,
+          "valid": true
+        },
+        {
+          "request": 29,
+          "status": 200,
+          "latency_ms": 817.9764000233263,
+          "valid": true
+        },
+        {
+          "request": 30,
+          "status": 200,
+          "latency_ms": 830.5147000355646,
+          "valid": true
+        },
+        {
+          "request": 31,
+          "status": 200,
+          "latency_ms": 934.2404999770224,
+          "valid": true
+        },
+        {
+          "request": 32,
+          "status": 200,
+          "latency_ms": 850.2918999874964,
+          "valid": true
+        },
+        {
+          "request": 33,
+          "status": 200,
+          "latency_ms": 812.5822999863885,
+          "valid": true
+        },
+        {
+          "request": 34,
+          "status": 200,
+          "latency_ms": 893.1088999961503,
+          "valid": true
+        },
+        {
+          "request": 35,
+          "status": 200,
+          "latency_ms": 930.9234999818727,
+          "valid": true
+        },
+        {
+          "request": 36,
+          "status": 200,
+          "latency_ms": 929.5128000085242,
+          "valid": true
+        },
+        {
+          "request": 37,
+          "status": 200,
+          "latency_ms": 805.0967000308447,
+          "valid": true
+        },
+        {
+          "request": 38,
+          "status": 200,
+          "latency_ms": 804.2462999583222,
+          "valid": true
+        },
+        {
+          "request": 39,
+          "status": 200,
+          "latency_ms": 806.2230999930762,
+          "valid": true
+        },
+        {
+          "request": 40,
+          "status": 200,
+          "latency_ms": 812.1781999943778,
+          "valid": true
+        },
+        {
+          "request": 41,
+          "status": 200,
+          "latency_ms": 797.1733000013046,
+          "valid": true
+        },
+        {
+          "request": 42,
+          "status": 200,
+          "latency_ms": 805.7942999876104,
+          "valid": true
+        },
+        {
+          "request": 43,
+          "status": 200,
+          "latency_ms": 797.3035000031814,
+          "valid": true
+        },
+        {
+          "request": 44,
+          "status": 200,
+          "latency_ms": 905.0743000116199,
+          "valid": true
+        },
+        {
+          "request": 45,
+          "status": 200,
+          "latency_ms": 789.2092000111006,
+          "valid": true
+        },
+        {
+          "request": 46,
+          "status": 200,
+          "latency_ms": 796.597299980931,
+          "valid": true
+        },
+        {
+          "request": 47,
+          "status": 200,
+          "latency_ms": 897.7139999624342,
+          "valid": true
+        },
+        {
+          "request": 48,
+          "status": 200,
+          "latency_ms": 771.5982999652624,
+          "valid": true
+        },
+        {
+          "request": 49,
+          "status": 200,
+          "latency_ms": 894.3117999588139,
+          "valid": true
+        },
+        {
+          "request": 50,
+          "status": 200,
+          "latency_ms": 890.5831999727525,
+          "valid": true
+        },
+        {
+          "request": 51,
+          "status": 200,
+          "latency_ms": 885.5948999989778,
+          "valid": true
+        },
+        {
+          "request": 52,
+          "status": 200,
+          "latency_ms": 878.8405999657698,
+          "valid": true
+        },
+        {
+          "request": 53,
+          "status": 200,
+          "latency_ms": 777.3232000181451,
+          "valid": true
+        },
+        {
+          "request": 54,
+          "status": 200,
+          "latency_ms": 886.3254999741912,
+          "valid": true
+        },
+        {
+          "request": 55,
+          "status": 200,
+          "latency_ms": 762.2848000028171,
+          "valid": true
+        },
+        {
+          "request": 56,
+          "status": 200,
+          "latency_ms": 763.3727000211366,
+          "valid": true
+        },
+        {
+          "request": 57,
+          "status": 200,
+          "latency_ms": 762.1583999716677,
+          "valid": true
+        },
+        {
+          "request": 58,
+          "status": 200,
+          "latency_ms": 761.0601000487804,
+          "valid": true
+        },
+        {
+          "request": 59,
+          "status": 200,
+          "latency_ms": 865.0098000071011,
+          "valid": true
+        },
+        {
+          "request": 60,
+          "status": 200,
+          "latency_ms": 835.0985000142828,
+          "valid": true
+        },
+        {
+          "request": 61,
+          "status": 200,
+          "latency_ms": 865.5912000103854,
+          "valid": true
+        },
+        {
+          "request": 62,
+          "status": 200,
+          "latency_ms": 833.8107999879867,
+          "valid": true
+        },
+        {
+          "request": 63,
+          "status": 200,
+          "latency_ms": 760.2695999667048,
+          "valid": true
+        },
+        {
+          "request": 64,
+          "status": 200,
+          "latency_ms": 745.4180000349879,
+          "valid": true
+        },
+        {
+          "request": 65,
+          "status": 200,
+          "latency_ms": 741.0314999870025,
+          "valid": true
+        },
+        {
+          "request": 66,
+          "status": 200,
+          "latency_ms": 739.7940999944694,
+          "valid": true
+        },
+        {
+          "request": 67,
+          "status": 200,
+          "latency_ms": 708.8490999885835,
+          "valid": true
+        },
+        {
+          "request": 68,
+          "status": 200,
+          "latency_ms": 625.0368999899365,
+          "valid": true
+        },
+        {
+          "request": 69,
+          "status": 200,
+          "latency_ms": 688.9280999894254,
+          "valid": true
+        },
+        {
+          "request": 70,
+          "status": 200,
+          "latency_ms": 641.0928999539465,
+          "valid": true
+        },
+        {
+          "request": 71,
+          "status": 200,
+          "latency_ms": 648.2965999748558,
+          "valid": true
+        },
+        {
+          "request": 72,
+          "status": 200,
+          "latency_ms": 686.8695000302978,
+          "valid": true
+        },
+        {
+          "request": 73,
+          "status": 200,
+          "latency_ms": 731.6945000202395,
+          "valid": true
+        },
+        {
+          "request": 74,
+          "status": 200,
+          "latency_ms": 631.7953999969177,
+          "valid": true
+        },
+        {
+          "request": 75,
+          "status": 200,
+          "latency_ms": 640.3209999552928,
+          "valid": true
+        },
+        {
+          "request": 76,
+          "status": 200,
+          "latency_ms": 626.4449000009336,
+          "valid": true
+        },
+        {
+          "request": 77,
+          "status": 200,
+          "latency_ms": 628.6209999816492,
+          "valid": true
+        },
+        {
+          "request": 78,
+          "status": 200,
+          "latency_ms": 622.8783000260592,
+          "valid": true
+        },
+        {
+          "request": 79,
+          "status": 200,
+          "latency_ms": 621.856999990996,
+          "valid": true
+        },
+        {
+          "request": 80,
+          "status": 200,
+          "latency_ms": 725.4476000089198,
+          "valid": true
+        },
+        {
+          "request": 81,
+          "status": 200,
+          "latency_ms": 631.0547000030056,
+          "valid": true
+        },
+        {
+          "request": 82,
+          "status": 200,
+          "latency_ms": 614.3754000077024,
+          "valid": true
+        },
+        {
+          "request": 83,
+          "status": 200,
+          "latency_ms": 617.9971000528894,
+          "valid": true
+        },
+        {
+          "request": 84,
+          "status": 200,
+          "latency_ms": 613.0712000303902,
+          "valid": true
+        },
+        {
+          "request": 85,
+          "status": 200,
+          "latency_ms": 720.9812999935821,
+          "valid": true
+        },
+        {
+          "request": 86,
+          "status": 200,
+          "latency_ms": 606.875299999956,
+          "valid": true
+        },
+        {
+          "request": 87,
+          "status": 200,
+          "latency_ms": 677.7836999972351,
+          "valid": true
+        },
+        {
+          "request": 88,
+          "status": 200,
+          "latency_ms": 593.8262000563554,
+          "valid": true
+        },
+        {
+          "request": 89,
+          "status": 200,
+          "latency_ms": 590.3642000048421,
+          "valid": true
+        },
+        {
+          "request": 90,
+          "status": 200,
+          "latency_ms": 604.3026000261307,
+          "valid": true
+        },
+        {
+          "request": 91,
+          "status": 200,
+          "latency_ms": 599.4277000427246,
+          "valid": true
+        },
+        {
+          "request": 92,
+          "status": 200,
+          "latency_ms": 655.0186000531539,
+          "valid": true
+        },
+        {
+          "request": 93,
+          "status": 200,
+          "latency_ms": 597.688100009691,
+          "valid": true
+        },
+        {
+          "request": 94,
+          "status": 200,
+          "latency_ms": 702.9823000193574,
+          "valid": true
+        },
+        {
+          "request": 95,
+          "status": 200,
+          "latency_ms": 587.6379999681376,
+          "valid": true
+        },
+        {
+          "request": 96,
+          "status": 200,
+          "latency_ms": 584.9816999980249,
+          "valid": true
+        },
+        {
+          "request": 97,
+          "status": 200,
+          "latency_ms": 585.3564999997616,
+          "valid": true
+        },
+        {
+          "request": 98,
+          "status": 200,
+          "latency_ms": 588.6632000328973,
+          "valid": true
+        },
+        {
+          "request": 99,
+          "status": 200,
+          "latency_ms": 492.81389999669045,
+          "valid": true
+        },
+        {
+          "request": 100,
+          "status": 200,
+          "latency_ms": 660.3717000107281,
+          "valid": true
+        }
+      ]
+    }
+  ]
+}
