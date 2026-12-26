@@ -132,7 +132,7 @@ async def measure(seconds, concurrency, restaurant, item, credentials):
 
 
 async def benchmark(seconds, concurrency):
-    database = f"dispatch_phase7_load_{uuid4().hex[:12]}"
+    database = f"dispatch_http_load_{uuid4().hex[:12]}"
     with connect() as control:
         control.autocommit = True
         control.execute(sql.SQL("CREATE DATABASE {}").format(sql.Identifier(database)))

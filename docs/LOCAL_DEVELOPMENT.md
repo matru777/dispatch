@@ -71,7 +71,7 @@ When Uvicorn and the workers run on Windows, use the base `docker compose --prof
 | 9104 | Delivery assignment consumer |
 | 9105 | Assignment jobs |
 
-[Host benchmark and scrape verification](../experiments/results/phase_7/README.md)
+[Host benchmark and scrape verification](../experiments/results/README.md#infrastructure-failure-verification)
 
 ## Host development
 
@@ -145,7 +145,7 @@ Run the backend suite against a disposable PostgreSQL database with its schema a
 
 The live HTTP tests expect port 8000 unless `DISPATCH_TEST_PORT` is set. Cache and rate limit tests use Redis logical databases 15 and 11 by default. Use a disposable Redis or set `DISPATCH_TEST_REDIS_URL` and `DISPATCH_TEST_RATE_LIMIT_REDIS_URL` for dedicated test databases.
 
-[Frontend and browser tests](../frontend/README.md#tests-and-disposable-browser-demo) · [Benchmark reproduction](../experiments/results/phase_7/README.md)
+[Frontend and browser tests](../frontend/README.md#tests-and-disposable-browser-demo) · [Benchmark reproduction](../experiments/results/README.md)
 
 ## Troubleshooting
 

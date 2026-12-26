@@ -219,8 +219,8 @@ def main():
     parser.add_argument("--url", default="http://127.0.0.1:8080")
     parser.add_argument("--rate-only", action="store_true")
     args = parser.parse_args()
-    if not args.project.startswith("dispatch82") or urlsplit(args.url).hostname != "127.0.0.1":
-        parser.error("Use a disposable dispatch82-prefixed project with a loopback URL")
+    if not args.project.startswith(("dispatch-benchmark-", "dispatch82")) or urlsplit(args.url).hostname != "127.0.0.1":
+        parser.error("Use a disposable dispatch-benchmark-* project with a loopback URL")
     runtime = Runtime(args)
     with runtime.client:
         database = runtime.sql("SELECT current_database();")
