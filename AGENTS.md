@@ -31,12 +31,15 @@ Use realistic fictional restaurants and menus and simulated participants initial
 
 ## Code readability and repository layout
 
-- Prioritize code a developer can independently read, debug, and modify. Prefer clear multiline control flow, descriptive names, focused functions, and useful type annotations. Extract helpers when they clarify a distinct step or remove real duplication.
+- Prioritize code a developer can independently read, debug, and modify. Use descriptive names, focused functions, straightforward type annotations, and early returns when they reduce nesting. Keep concise idioms when they already read clearly.
+- Extract helpers when they clarify a distinct step or remove real duplication. Keep shared transactions and infrastructure helpers where they protect correctness. Avoid unnecessary wrappers and remove obsolete code, imports, and dependencies when their callers and purpose have been checked.
 - Keep FastAPI startup and router registration in `app/main.py`. Group HTTP handlers in `app/api/`, business logic and its SQL in `app/services/`, Pydantic models in `app/schemas/`, and shared database, Redis, and cache infrastructure in `app/core/`.
 - Keep schema and setup under `database/`, automated tests under `tests/`, and benchmark or infrastructure probes under `experiments/`. Store benchmark results in `experiments/results/`. Keep project configuration at the root and use package imports and root-level module commands.
-- Format parameterized SQL so predicates and updates are easy to scan. Keep transaction boundaries, lock order, validation, timeout handling, and rollback behavior visible when refactoring.
-- Use short comments, generally one to five words, to identify meaningful workflow blocks. Add a brief explanation when the reason for a transaction boundary, lock, or other correctness requirement would be easy to miss. Let descriptive names and code explain routine syntax.
+- Use triple-quoted multiline strings for nontrivial SQL. Put major clauses on separate lines, uppercase keywords, name aliases by role, and indent subqueries, conditional updates, and upserts consistently. Keep simple statements on one line when they remain easy to scan, and bind data through parameters.
+- Keep transaction boundaries, lock order, validation, timeout handling, and rollback visible. Preserve PostgreSQL operations that enforce invariants atomically. Report correctness issues separately when a checkpoint is limited to refactoring.
+- Use short comments, generally one to five words, above important functions or workflow blocks when they help navigation. Give a brief reason when a transaction boundary, lock, or other correctness requirement would be easy to miss. Let descriptive names and code explain routine syntax.
 - Update the [codebase guide](docs/CODEBASE_GUIDE.md) when files or execution flows move.
+- Before completing each checkpoint, review new and changed code for readability, unnecessary complexity, modularity, SQL formatting, and meaningful comments. Apply this review to backend, infrastructure, experiments, and frontend work as the project grows.
 
 ## Roadmap
 

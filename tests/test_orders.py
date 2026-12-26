@@ -13,6 +13,7 @@ from psycopg.errors import CheckViolation, ForeignKeyViolation, UniqueViolation
 
 from app.core.db import connect
 from app.main import app
+from tests.auth_fixtures import create_account, delete_account
 from tests.test_pool import wait_until
 
 
@@ -43,9 +44,43 @@ class OrderTestCase(unittest.TestCase):
                 for name, price in (("Masala Dosa", 12500), ("Filter Coffee", 5000))
             ]
         self.addCleanup(self.delete_fixtures)
+        self.customer_headers = {customer: create_account("CUSTOMER", customer)[1] for customer in self.customer_ids}
+        self.restaurant_headers = create_account("RESTAURANT", self.restaurant_id)[1]
+        admin_id, self.admin_headers = create_account("ADMIN")
+        self.addCleanup(delete_account, admin_id)
+        self.rider_headers = {}
         self.client = self.enterContext(
             TestClient(app, backend_options={"loop_factory": asyncio.SelectorEventLoop})
         )
+        self.client.headers.update(self.customer_headers[self.customer_ids[0]])
+
+    def status_headers(self, order_id, status):
+        if status == "CANCELLED":
+            return self.customer_headers[self.customer_ids[0]]
+        if status in {"OUT_FOR_DELIVERY", "DELIVERED"}:
+            with connect() as connection:
+                assignment = connection.execute(
+                    "SELECT partner_id FROM delivery_assignments WHERE order_id = %s", (order_id,),
+                ).fetchone()
+            return self.rider_headers[assignment[0]]
+        return self.restaurant_headers
+
+    def attach_rider(self, order_id):
+        with connect() as connection:
+            rider = connection.execute(
+                "INSERT INTO delivery_partners (name, availability) VALUES ('Lifecycle fixture', 'BUSY') RETURNING id"
+            ).fetchone()[0]
+            connection.execute(
+                "INSERT INTO delivery_assignments (order_id, partner_id) VALUES (%s, %s)", (order_id, rider),
+            )
+        self.rider_headers[rider] = create_account("DELIVERY_PARTNER", rider)[1]
+
+        def remove_rider():
+            with connect() as connection:
+                connection.execute("DELETE FROM delivery_assignments WHERE order_id = %s", (order_id,))
+                connection.execute("DELETE FROM delivery_partners WHERE id = %s", (rider,))
+
+        self.addCleanup(remove_rider)
 
     def delete_fixtures(self):
         with connect() as connection:
@@ -84,7 +119,8 @@ class OrderTestCase(unittest.TestCase):
         }
 
     def place_order(self, **overrides):
-        response = self.client.post("/orders", json=self.order_payload(**overrides))
+        payload = self.order_payload(**overrides)
+        response = self.client.post("/orders", json=payload, headers=self.customer_headers[payload["customer_id"]])
         self.assertEqual(response.status_code, 201, response.text)
         return response.json()
 
@@ -116,7 +152,12 @@ class OrderTestCase(unittest.TestCase):
             with connect() as connection:
                 connection.execute(sql.SQL("ALTER TABLE {} DROP CONSTRAINT {}").format(table_name, constraint))
 
-    def concurrent_requests(self, lock_statement, lock_id, requests):
+    def concurrent_requests(self, lock_statement, lock_id, requests, *, headers=None):
+        request_headers = [
+            {**(self.status_headers(int(path.split("/")[2]), body["status"]) if path.endswith("/status")
+                else self.customer_headers[self.customer_ids[0]]), **(headers or {})}
+            for _, path, body in requests
+        ]
         async def pool_pids():
             pool = app.state.db_pool
             async with pool.connection() as first, pool.connection() as second:
@@ -126,7 +167,8 @@ class OrderTestCase(unittest.TestCase):
             transport = httpx2.ASGITransport(app=app, raise_app_exceptions=False)
             async with httpx2.AsyncClient(transport=transport, base_url="http://testserver") as client:
                 return await asyncio.gather(*(
-                    client.request(method, path, json=body) for method, path, body in requests
+                    client.request(method, path, json=body, headers=credentials)
+                    for (method, path, body), credentials in zip(requests, request_headers, strict=True)
                 ))
 
         pids = self.client.portal.call(pool_pids)
@@ -155,7 +197,10 @@ class OrderIntegrationTests(OrderTestCase):
             transport = httpx2.ASGITransport(app=app, raise_app_exceptions=False)
             async with httpx2.AsyncClient(transport=transport, base_url="http://testserver") as client:
                 started = perf_counter()
-                responses = await asyncio.gather(*(client.post("/orders", json=body) for body in payloads))
+                responses = await asyncio.gather(*(
+                    client.post("/orders", json=body, headers=self.customer_headers[body["customer_id"]])
+                    for body in payloads
+                ))
                 return responses, perf_counter() - started
 
         initial_stock = self.stocks()
@@ -285,12 +330,15 @@ class OrderIntegrationTests(OrderTestCase):
         self.assertEqual((detail.status_code, detail.json()), (200, original))
 
     def test_missing_customer_restaurant_and_order(self):
-        for field, message in [("customer_id", "Customer not found"), ("restaurant_id", "Restaurant not found")]:
+        for field, status, message in [
+            ("customer_id", 403, "Customer identity does not match this request"),
+            ("restaurant_id", 404, "Restaurant not found"),
+        ]:
             with self.subTest(field=field):
                 response = self.client.post("/orders", json=self.order_payload(**{field: MISSING_ID}))
-                self.assertEqual((response.status_code, response.json()), (404, {"detail": message}))
+                self.assertEqual((response.status_code, response.json()), (status, {"detail": message}))
         self.assertEqual(self.client.get(f"/orders/{MISSING_ID}").status_code, 404)
-        self.assertEqual(self.client.get(f"/customers/{MISSING_ID}/orders").status_code, 404)
+        self.assertEqual(self.client.get(f"/customers/{MISSING_ID}/orders").status_code, 403)
 
     def test_closed_restaurant(self):
         with connect() as connection:

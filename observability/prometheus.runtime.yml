@@ -1,0 +1,25 @@
+global:
+  scrape_interval: 5s
+  scrape_timeout: 3s
+
+scrape_configs:
+  - job_name: dispatch-api
+    authorization:
+      credentials_file: /run/secrets/scrape_token
+    static_configs:
+      - targets: ["api:8000", "api-2:8000"]
+
+  - job_name: dispatch-worker
+    authorization:
+      credentials_file: /run/secrets/scrape_token
+    static_configs:
+      - targets: ["outbox:9100"]
+        labels: {role: outbox}
+      - targets: ["notifications:9100"]
+        labels: {role: notifications}
+      - targets: ["analytics:9100"]
+        labels: {role: analytics}
+      - targets: ["assignment-consumer:9100"]
+        labels: {role: delivery-consumer}
+      - targets: ["assignment-jobs:9100"]
+        labels: {role: assignment}

@@ -45,8 +45,10 @@ CREATE TABLE IF NOT EXISTS order_items (
 DO $$
 BEGIN
     IF NOT EXISTS (
-        SELECT 1 FROM pg_constraint
-        WHERE conrelid = 'orders'::regclass AND conname = 'orders_lifecycle_status_check'
+        SELECT 1
+        FROM pg_constraint
+        WHERE conrelid = 'orders'::regclass
+          AND conname = 'orders_lifecycle_status_check'
     ) THEN
         ALTER TABLE orders
             DROP CONSTRAINT IF EXISTS orders_status_check,
@@ -71,7 +73,10 @@ INSERT INTO order_status_history (order_id, status, changed_at)
 SELECT orders.id, 'PLACED', orders.created_at
 FROM orders
 WHERE NOT EXISTS (
-    SELECT 1 FROM order_status_history WHERE order_id = orders.id AND status = 'PLACED'
+    SELECT 1
+    FROM order_status_history
+    WHERE order_id = orders.id
+      AND status = 'PLACED'
 );
 
 CREATE TABLE IF NOT EXISTS carts (

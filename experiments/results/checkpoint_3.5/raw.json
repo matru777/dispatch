@@ -1,0 +1,5497 @@
+{
+  "recorded_at": "2026-12-18T07:26:31.480536+00:00",
+  "route": "/restaurants",
+  "redis_version": "8.12.2",
+  "capacity": 30,
+  "refill_per_second": 10.0,
+  "bucket_expiry_ms": 3000,
+  "concurrency": 100,
+  "waves": 3,
+  "pause_seconds": 0.25,
+  "trials": [
+    {
+      "requests": 300,
+      "admitted": 41,
+      "rejected": 259,
+      "unexpected_errors": 0,
+      "elapsed_seconds": 1.7233970999950543,
+      "redis_elapsed_us": 1668333,
+      "possible_refill_tokens": 16.68333,
+      "credited_refill_tokens": 11.927779999999991,
+      "admitted_above_initial_capacity": 11,
+      "final_tokens": 0.9277799999999942,
+      "max_admissions": 46,
+      "budget_respected": true,
+      "latency": {
+        "median_ms": 189.06194996088743,
+        "p95_ms": 613.7540999334306
+      },
+      "admitted_latency": {
+        "median_ms": 532.660000026226,
+        "p95_ms": 689.9892999790609
+      },
+      "rejected_latency": {
+        "median_ms": 169.962799991481,
+        "p95_ms": 593.5797999845818
+      },
+      "samples": [
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 613.7540999334306
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 694.4733000127599
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 691.3316999562085
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 686.980800004676
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 689.9892999790609
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 687.302100006491
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 679.3127999408171
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 675.479199970141
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 632.3071999941021
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 630.8220999781042
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 664.7684000199661
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 624.042300041765
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 624.2976000066847
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 618.8158000586554
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 654.3642000760883
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 652.597300009802
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 610.0413000676781
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 607.8705999534577
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 605.9537000255659
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 602.8776000021026
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 601.1314999777824
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 598.7209000159055
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 596.3083000387996
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 593.5797999845818
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 591.7612999910489
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 586.9631000095978
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 587.176000000909
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 586.5928999846801
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 584.5042000291869
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 582.7529999660328
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 580.9358999831602
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 578.3858998911455
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 575.6876999512315
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 572.9559999890625
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 568.5704000061378
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 562.8518000012264
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 563.8251999625936
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 562.6769999507815
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 585.5975999729708
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 551.2487000087276
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 547.1300999633968
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 545.0454000383615
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 569.3773999810219
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 565.8932999940589
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 559.879400068894
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 551.6070999437943
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 550.4157999530435
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 514.8840000620112
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 504.0130000561476
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 537.5527999131009
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 541.1038999445736
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 536.5042000776157
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 532.660000026226
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 499.34010009747
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 484.90220005623996
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 482.0795999839902
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 479.51800003647804
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 473.5588999465108
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 473.27099996618927
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 470.0881000608206
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 467.8401999408379
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 464.3267000792548
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 461.70149999670684
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 458.5856000194326
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 455.5892999051139
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 453.48240004386753
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 480.58669990859926
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 448.78229999449104
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 436.9301999686286
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 442.7867999766022
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 441.1509999772534
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 438.0957999965176
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 435.8882999513298
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 432.72779998369515
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 432.44620005134493
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 428.95440000575036
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 450.7826999761164
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 446.7250999296084
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 417.0480999164283
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 437.85420001950115
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 433.8687000563368
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 428.1208000611514
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 424.87380001693964
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 422.9015000164509
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 422.16900002676994
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 417.91429999284446
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 372.75599990971386
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 369.21650008298457
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 366.48039997089654
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 364.34789991471916
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 362.58399998769164
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 357.6789000071585
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 355.3095000097528
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 351.4645000686869
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 347.7240999927744
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 345.16410005744547
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 341.14939998835325
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 338.97879999130964
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 336.43179992213845
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 334.360699984245
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 233.73219999484718
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 232.01749997679144
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 229.58200005814433
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 215.93690000008792
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 226.56039998400956
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 217.45930006727576
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 209.30549991317093
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 206.98779996018857
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 204.91500000935048
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 209.18559993151575
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 206.98510005604476
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 198.99960001930594
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 197.20529997721314
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 201.79610000923276
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 199.95279994327575
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 197.73080002050847
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 193.60480003524572
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 193.88859998434782
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 191.9311999808997
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 190.16189989633858
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 188.19449993316084
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 186.5145000629127
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 183.5330999456346
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 181.50149995926768
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 177.6002999395132
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 177.0447000162676
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 174.74469996523112
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 172.30250011198223
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 169.962799991481
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 168.108299956657
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 170.58910010382533
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 147.52599992789328
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 165.54189997259527
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 156.02929994929582
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 154.00999994017184
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 151.93409996572882
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 150.07989993318915
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 147.85660000052303
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 145.35510004498065
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 143.29050004016608
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 141.37119997758418
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 139.5468000555411
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 137.40699994377792
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 135.1633999729529
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 133.33479990251362
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 131.55739998910576
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 128.65559989586473
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 126.64399994537234
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 124.46590000763535
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 122.12900002487004
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 120.20280002616346
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 118.4293000260368
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 116.70580005738884
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 114.57590002100915
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 112.41750000044703
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 110.24889990221709
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 126.5644000377506
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 105.08640005718917
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 103.37880009319633
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 101.49569995701313
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 99.58509996067733
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 94.74440000485629
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 92.92029996868223
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 90.9128999337554
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 88.99540000129491
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 87.25520002190024
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 85.25190001819283
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 83.17729993723333
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 81.57779998145998
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 79.74099996499717
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 77.94929994270205
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 75.86840004660189
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 73.24960001278669
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 71.24640000984073
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 69.33460000436753
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 67.02459999360144
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 65.19150000531226
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 63.40970005840063
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 61.09510001260787
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 59.174199937842786
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 57.13159998413175
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 54.66800008434802
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 52.207999979145825
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 50.019799964502454
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 47.59039997588843
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 45.33699993044138
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 43.376200017519295
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 41.40960006043315
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 39.51849997974932
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 37.32040000613779
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 35.42369999922812
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 33.76439993735403
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 32.48540009371936
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 31.138099962845445
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 29.449100024066865
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 27.667999966070056
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 25.750800035893917
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 23.730000015348196
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 21.5498999459669
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 41.9738000491634
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 260.5083999224007
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 259.5642999513075
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 255.06029999814928
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 246.54399999417365
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 243.51359996944666
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 217.54899993538857
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 247.91809997987002
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 235.25850009173155
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 232.98590001650155
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 230.99099996034056
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 229.0749999228865
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 227.2093000356108
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 225.31489992979914
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 223.56939991004765
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 221.83829999994487
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 219.75829999428242
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 218.00829994026572
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 216.09290002379566
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 214.25099996849895
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 212.45240001007915
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 210.4419000679627
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 208.6727999849245
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 206.8722000112757
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 204.84849996864796
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 202.91110000107437
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 200.87970001623034
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 196.21460000053048
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 194.02660010382533
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 191.9802000047639
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 189.92939998861402
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 188.00770002417266
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 186.12839991692454
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 183.49880003370345
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 181.15059996489435
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 179.1988000040874
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 177.00849997345358
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 174.9670000281185
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 173.06469997856766
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 170.95749999862164
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 168.89289999380708
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 166.88480006996542
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 164.9633999913931
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 162.72979998029768
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 160.42500000912696
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 158.64460007287562
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 156.92149999085814
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 155.14909999910742
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 153.32370006944984
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 151.28829993773252
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 148.8753999583423
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 145.77390009071678
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 143.58479995280504
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 141.5615000296384
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 139.0504000009969
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 135.94219996593893
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 133.49220005329698
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 130.75770006980747
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 128.13159998040646
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 126.0127000277862
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 149.24299996346235
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 120.56670000310987
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 118.22160007432103
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 116.34059995412827
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 113.90539992135018
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 111.66980001144111
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 109.45990006439388
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 106.83489998336881
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 104.02110009454191
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 101.98759997729212
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 100.11810006108135
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 97.72279998287559
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 95.50729999318719
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 93.28230004757643
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 90.73799999896437
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 87.73699996527284
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 85.13279992621392
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 82.68780005164444
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 80.57370001915842
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 77.88969995453954
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 75.34470001701266
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 73.16969998646528
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 71.09580002725124
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 68.34820006042719
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 65.98630000371486
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 63.99779999628663
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 60.96919998526573
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 58.770100004039705
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 56.857400108128786
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 54.88070007413626
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 51.62959999870509
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 49.38460001721978
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 47.35380003694445
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 44.71060005016625
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 41.85600008349866
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 39.72590004559606
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 34.21449998859316
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 32.30469999834895
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 29.321599984541535
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 26.279599987901747
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 52.1262000547722
+        }
+      ]
+    },
+    {
+      "requests": 300,
+      "admitted": 43,
+      "rejected": 257,
+      "unexpected_errors": 0,
+      "elapsed_seconds": 1.4578624999849126,
+      "redis_elapsed_us": 1398768,
+      "possible_refill_tokens": 13.987680000000001,
+      "credited_refill_tokens": 13.923589999999997,
+      "admitted_above_initial_capacity": 13,
+      "final_tokens": 0.9235899999999975,
+      "max_admissions": 43,
+      "budget_respected": true,
+      "latency": {
+        "median_ms": 160.92340007890016,
+        "p95_ms": 338.15920003689826
+      },
+      "admitted_latency": {
+        "median_ms": 329.3587000807747,
+        "p95_ms": 372.50649998895824
+      },
+      "rejected_latency": {
+        "median_ms": 138.1626999936998,
+        "p95_ms": 252.09019996691495
+      },
+      "samples": [
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 377.82030005473644
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 377.2852000547573
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 372.50649998895824
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 369.0109000308439
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 367.6952999085188
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 364.3225999549031
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 364.362399908714
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 362.3254999984056
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 360.4527999414131
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 358.09649992734194
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 350.55350000038743
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 350.4600999876857
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 344.5043000392616
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 342.59240003302693
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 340.5771000543609
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 338.15920003689826
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 336.7672999156639
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 335.8783000148833
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 334.3433999689296
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 332.92019995860755
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 330.9950999682769
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 329.3587000807747
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 327.445299946703
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 325.15769999008626
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 323.28750006854534
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 321.48959999904037
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 319.2959000589326
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 317.4947000807151
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 315.7838999759406
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 314.55400004051626
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 260.66759997047484
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 258.71069997083396
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 255.53289998788387
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 252.8747000033036
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 251.0410000104457
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 248.33289999514818
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 246.10679992474616
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 243.90870006754994
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 241.3189000217244
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 239.01279992423952
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 236.658800044097
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 233.21089998353273
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 231.06620006728917
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 228.9957000175491
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 226.26010002568364
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 224.34959991369396
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 222.4049000069499
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 276.1337000411004
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 216.9319000095129
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 214.5916000008583
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 212.41139993071556
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 210.10290004778653
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 208.09580001514405
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 206.19130006525666
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 204.2598999105394
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 200.78890002332628
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 198.26739991549402
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 195.67309995181859
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 193.07879998814315
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 190.8258000621572
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 184.31989999953657
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 181.5978999948129
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 178.71759994886816
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 176.06909992173314
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 174.18509989511222
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 233.51320007350296
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 101.67290002573282
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 99.52429996337742
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 97.38259995356202
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 95.12680000625551
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 92.2978000016883
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 89.85190000385046
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 87.58799999486655
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 85.50439996179193
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 83.34809995722026
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 81.17459993809462
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 78.24879989493638
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 75.0969999935478
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 73.04599997587502
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 70.55599999148399
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 68.44659999478608
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 66.43789994996041
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 63.18729999475181
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 61.20070000179112
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 59.28889999631792
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 57.05459997989237
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 54.78280002716929
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 52.62339999899268
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 50.560500007122755
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 47.93130001053214
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 45.073699904605746
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 42.891699937172234
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 39.31589995045215
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 36.86839994043112
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 34.80150003451854
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 31.8842000560835
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 29.894599923864007
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 27.94749999884516
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 25.56079998612404
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 65.96010003704578
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 263.3879999630153
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 259.9873000290245
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 258.5444999858737
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 255.29100000858307
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 236.28109996207058
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 234.63830002583563
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 241.20920000132173
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 238.29749994911253
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 228.18960004951805
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 225.81460000947118
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 223.45650009810925
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 229.55120005644858
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 227.43289999198169
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 217.30419993400574
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 223.22250006254762
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 220.32419999595731
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 221.62530000787228
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 216.305400012061
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 210.02899995073676
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 211.68360009323806
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 208.20049999747425
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 205.49029996618629
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 203.06120009627193
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 200.50609996542335
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 197.92820001021028
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 195.5092999851331
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 190.293199964799
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 190.96429995261133
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 188.41279996559024
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 199.23050003126264
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 182.65109998174012
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 180.76069990638644
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 155.21219989750534
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 171.61790002137423
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 169.76349998731166
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 167.73049999028444
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 165.7232999568805
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 163.66309998556972
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 161.33670008275658
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 159.12500000558794
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 156.81419998873025
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 154.2538000503555
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 151.80959994904697
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 149.15049995761365
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 147.2596999956295
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 144.61600000504404
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 142.58830004837364
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 140.51249995827675
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 138.1626999936998
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 135.50560001749545
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 133.35070002358407
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 131.12259993795305
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 128.9898999966681
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 126.93729996681213
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 124.85000002197921
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 122.63009999878705
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 120.74459996074438
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 118.44290001317859
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 116.34579999372363
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 113.72909997589886
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 111.11469997558743
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 108.85449999477714
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 106.96399991866201
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 105.04659998696297
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 103.13940001651645
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 101.07340000104159
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 98.7827000208199
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 96.4873000048101
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 94.63020006660372
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 92.40830002818257
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 90.24330007378012
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 88.03109999280423
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 82.77489989995956
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 80.46850003302097
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 78.52089998777956
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 76.24699990265071
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 74.00960009545088
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 71.33050006814301
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 99.98390008695424
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 64.85099997371435
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 62.38490005489439
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 60.60389999765903
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 59.29050000850111
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 56.72160000540316
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 54.612900014035404
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 52.39750002510846
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 50.369700067676604
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 48.6571000656113
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 46.79669998586178
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 44.05939998105168
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 41.69980005826801
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 39.61659991182387
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 37.580200005322695
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 35.72549996897578
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 33.83390000090003
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 31.367899966426194
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 29.41890002693981
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 27.134699979797006
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 25.017300038598478
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 54.085300071164966
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 293.34159998688847
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 289.46040000300854
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 287.28669998236
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 276.50219993665814
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 274.3419000180438
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 272.13579998351634
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 241.1713000619784
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 265.2905998984352
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 261.86329999472946
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 259.30160004645586
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 256.707499967888
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 254.42230002954602
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 252.09019996691495
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 249.50999999418855
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 246.88360001891851
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 244.2625000840053
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 242.04809998627752
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 252.95009999535978
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 236.05020006652921
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 233.71499998029321
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 231.01129999849945
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 228.50389999803156
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 226.34120006114244
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 223.80759997759014
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 220.78610002063215
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 218.36649999022484
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 215.33529995940626
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 211.25549997668713
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 208.53930001612753
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 205.76929999515414
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 203.71669996529818
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 201.30459999199957
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 198.29400000162423
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 195.79809997230768
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 193.5155000537634
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 190.78319997061044
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 188.59839998185635
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 186.410800088197
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 181.610899977386
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 179.09209989011288
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 176.19509994983673
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 173.9714000141248
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 171.74820008222014
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 168.2061000028625
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 166.09419998712838
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 163.50079991389066
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 160.51010007504374
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 158.08710001874715
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 155.62270011287183
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 152.25020004436374
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 150.0151000218466
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 147.16209995094687
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 144.85429995693266
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 142.40300003439188
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 139.8368999361992
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 136.9832999771461
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 134.64539998676628
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 132.2679000440985
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 129.2644999921322
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 153.17880001384765
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 122.65909998677671
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 120.0087999459356
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 117.83010000362992
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 115.19959999714047
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 112.28799994569272
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 109.81950000859797
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 106.46989999804646
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 104.20559998601675
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 101.53390001505613
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 99.0243999985978
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 96.99489991180599
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 95.05110001191497
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 92.36610005609691
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 89.72729998640716
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 86.90860006026924
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 84.01609992142767
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 81.21710002887994
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 79.24059999641031
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 76.15390000864863
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 73.3716000104323
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 71.17939996533096
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 69.00569994468242
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 66.14969996735454
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 63.62280005123466
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 61.48250005207956
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 59.18580002617091
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 57.055699988268316
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 55.11820001993328
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 52.50710004474968
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 50.00550008844584
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 47.71950002759695
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 45.357100083492696
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 43.07650006376207
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 39.968600030988455
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 37.944399984553456
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 35.28930002357811
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 33.180000027641654
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 30.530399992130697
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 27.774499962106347
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 57.175899972207844
+        }
+      ]
+    },
+    {
+      "requests": 300,
+      "admitted": 43,
+      "rejected": 257,
+      "unexpected_errors": 0,
+      "elapsed_seconds": 1.3646766999736428,
+      "redis_elapsed_us": 1307052,
+      "possible_refill_tokens": 13.070520000000002,
+      "credited_refill_tokens": 13.012340000000002,
+      "admitted_above_initial_capacity": 13,
+      "final_tokens": 0.012340000000004236,
+      "max_admissions": 43,
+      "budget_respected": true,
+      "latency": {
+        "median_ms": 141.99434994952753,
+        "p95_ms": 267.0402000658214
+      },
+      "admitted_latency": {
+        "median_ms": 259.26620000973344,
+        "p95_ms": 294.1257000202313
+      },
+      "rejected_latency": {
+        "median_ms": 126.23890000395477,
+        "p95_ms": 233.01500000525266
+      },
+      "samples": [
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 300.3941000206396
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 299.6836999664083
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 294.1257000202313
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 290.6630999641493
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 288.97459991276264
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 285.37649998907
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 286.7072999943048
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 284.3416000250727
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 281.74729994498193
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 280.12290003243834
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 271.63780003320426
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 272.33499998692423
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 268.0114000104368
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 266.9863000046462
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 265.04009997006506
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 263.4677999885753
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 262.00129999779165
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 260.52430004347116
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 258.4349999669939
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 256.62240001838654
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 254.39310004003346
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 252.65719997696579
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 250.91870001051575
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 249.4584999512881
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 248.15480003599077
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 247.2946000052616
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 245.50199997611344
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 244.18269994203
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 242.68199992366135
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 242.2887000720948
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 188.80060000810772
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 186.82359997183084
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 184.49220003094524
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 182.00000002980232
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 179.7879000660032
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 177.4849999928847
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 175.6026999792084
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 173.357899999246
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 170.94390001147985
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 168.5299000237137
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 165.84150004200637
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 163.9436000259593
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 161.78409999702126
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 159.38310010824353
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 157.5217000208795
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 155.24739993270487
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 152.8601999161765
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 150.58420004788786
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 148.5621000174433
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 146.0112000349909
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 144.20860004611313
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 198.11619992833585
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 139.28230002056807
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 137.06630002707243
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 134.62299993261695
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 131.84559997171164
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 129.4488999992609
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 127.25110002793372
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 124.99469995964319
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 122.7468999568373
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 119.72419999074191
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 117.42560006678104
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 114.5597998984158
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 112.47070005629212
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 110.47050007618964
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 108.34989999420941
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 106.14639997947961
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 104.15640007704496
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 101.90050001256168
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 99.39970006234944
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 96.7109000775963
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 94.34309997595847
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 88.83120003156364
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 85.98089998122305
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 83.51889997720718
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 81.18440001271665
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 78.5959999775514
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 76.01710001472384
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 73.9446000661701
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 71.92820007912815
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 69.78249992243946
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 67.7634000312537
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 65.84380008280277
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 63.09509999118745
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 60.68809994030744
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 58.67559998296201
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 56.531399954110384
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 54.2167000239715
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 52.09750006906688
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 49.7556000482291
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 47.10319999139756
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 45.16209999565035
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 42.89989999961108
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 40.75739998370409
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 38.05370000191033
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 35.9330999199301
+        },
+        {
+          "wave": 1,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 100.39169993251562
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 29.349799966439605
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 26.98910003527999
+        },
+        {
+          "wave": 1,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 65.54530002176762
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 259.26620000973344
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 257.07739999052137
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 255.4540999699384
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 237.5276000238955
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 234.99000002630055
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 233.10360009782016
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 239.12060004658997
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 236.8082000175491
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 225.91409995220602
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 223.51749998051673
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 221.85390000231564
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 228.62290008924901
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 226.63990000728518
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 216.09140001237392
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 222.85000002011657
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 219.50510004535317
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 219.78970000054687
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 215.64120007678866
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 208.85060005821288
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 211.11480006948113
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 217.58300007786602
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 205.6980999186635
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 203.28540005721152
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 200.97540004644543
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 198.80629994440824
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 196.56009995378554
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 191.7644999921322
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 192.174700088799
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 189.91720001213253
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 187.77630000840873
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 185.51049998495728
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 181.516999960877
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 159.2841000529006
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 172.75100003462285
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 170.52180005703121
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 168.62529993522912
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 166.7388000059873
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 164.84069998841733
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 161.34240000974387
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 159.12769990973175
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 157.2102999780327
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 155.26419994421303
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 153.3063999377191
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 151.01310005411506
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 149.05050001107156
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 147.082099923864
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 145.11949999723583
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 142.98739994410425
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 141.0012999549508
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 138.81210004910827
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 136.62929995916784
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 134.74530004896224
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 132.73229997139424
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 130.55180001538247
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 128.48199997097254
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 126.31009996403009
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 124.43730002269149
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 122.51530005596578
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 120.56419998407364
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 118.53230011183769
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 116.44230003003031
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 114.21609995886683
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 111.6642999695614
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 109.46589999366552
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 107.23550000693649
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 104.98860001098365
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 102.66829992178828
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 100.55939992889762
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 98.56469999067485
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 96.30869992543012
+        },
+        {
+          "wave": 2,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 120.51649997010827
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 91.22529998421669
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 88.85499997995794
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 86.44310000818223
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 83.70910002849996
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 81.53610001318157
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 79.2100999969989
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 76.93169999402016
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 74.50270000845194
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 72.47059990186244
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 70.4629000974819
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 68.55959992390126
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 66.64569990243763
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 59.84799994621426
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 57.88370000664145
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 55.62980007380247
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 52.846299950033426
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 50.5608000094071
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 48.68270002771169
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 46.31169990170747
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 44.31509994901717
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 41.80050001014024
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 39.784499909728765
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 37.84070000983775
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 35.60459997970611
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 33.3595999982208
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 30.377799994312227
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 28.038899996317923
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 25.842899922281504
+        },
+        {
+          "wave": 2,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 51.28170002717525
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 273.0458000442013
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 270.86090005468577
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 267.0402000658214
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 256.0800000792369
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 252.6062000542879
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 225.8935000281781
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 259.12920001428574
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 243.8401998952031
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 241.43980001099408
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 239.30989997461438
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 237.17670002952218
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 235.05140002816916
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 233.01500000525266
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 229.54079997725785
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 227.1235000807792
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 224.6271000476554
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 222.58629999123514
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 220.31200001947582
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 218.12569990288466
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 215.63099999912083
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 213.2198999170214
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 211.1129000550136
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 209.1208000201732
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 207.13150000665337
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 205.13340004254133
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 202.97240000218153
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 200.4765000892803
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 197.82210001721978
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 196.00170000921935
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 193.58929991722107
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 191.36539997998625
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 189.2138000112027
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 186.80120003409684
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 184.50970004778355
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 182.15949996374547
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 179.4539000838995
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 176.4907999895513
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 173.20730001665652
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 170.2735999133438
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 167.17800009064376
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 164.74219993688166
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 162.35510003753006
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 159.3593000434339
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 155.79949994571507
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 153.72340008616447
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 151.20219998061657
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 148.8095000386238
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 146.433399990201
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 144.10739997401834
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 139.07689996995032
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 160.23599996697158
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 133.31940001808107
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 131.28990004770458
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 128.7290999898687
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 126.23890000395477
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 123.63519996870309
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 121.44640006590635
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 119.39859995618463
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 117.49450000934303
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 115.55729992687702
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 113.60899999272078
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 111.0375999705866
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 109.05500000808388
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 106.90999997314066
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 104.73509994335473
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 102.7032999554649
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 99.93329993449152
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 97.49790001660585
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 95.07520007900894
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 93.02579995710403
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 91.0027000354603
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 88.90149998478591
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 85.95699991565198
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 83.86230003088713
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 81.70679991599172
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 79.61610006168485
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 77.69700000062585
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 75.48829994630069
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 72.85719993524253
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 69.98439994640648
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 67.45289999525994
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 65.04959997255355
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 63.02560004405677
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 60.68680004682392
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 58.588000014424324
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 55.98090006969869
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 53.181299939751625
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 50.625800038687885
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 48.17770002409816
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 45.37099995650351
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 43.28510002233088
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 41.237899917177856
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 39.30850001052022
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 36.88320005312562
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 34.83460005372763
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 32.4249000987038
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 30.477500054985285
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 28.23060005903244
+        },
+        {
+          "wave": 3,
+          "status": 429,
+          "retry_after": "1",
+          "latency_ms": 26.09669999219477
+        },
+        {
+          "wave": 3,
+          "status": 200,
+          "retry_after": null,
+          "latency_ms": 60.87899999693036
+        }
+      ]
+    }
+  ]
+}

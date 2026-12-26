@@ -1,11 +1,13 @@
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-from app.services.orders import MAX_BIGINT, MAX_QUANTITY, OrderStatus
-
-
+MAX_BIGINT = 2**63 - 1
+MAX_QUANTITY = 2**31 - 1
+OrderStatus = Literal[
+    "PLACED", "ACCEPTED", "PREPARING", "READY", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"
+]
 OrderIdInput = Annotated[int, Field(strict=True, gt=0, le=MAX_BIGINT)]
 ItemQuantity = Annotated[int, Field(strict=True, gt=0, le=MAX_QUANTITY)]
 
@@ -16,14 +18,15 @@ class OrderItemInput(BaseModel):
 
 
 class OrderCreate(BaseModel):
-    customer_id: OrderIdInput
+    customer_id: OrderIdInput | None = None
     restaurant_id: OrderIdInput
     items: Annotated[list[OrderItemInput], Field(min_length=1)]
 
     @field_validator("items")
     @classmethod
     def unique_menu_items(cls, items: list[OrderItemInput]) -> list[OrderItemInput]:
-        if len({item.menu_item_id for item in items}) != len(items):
+        menu_item_ids = {item.menu_item_id for item in items}
+        if len(menu_item_ids) != len(items):
             raise ValueError("Duplicate menu item IDs are not allowed")
         return items
 
@@ -55,3 +58,21 @@ class OrderStatusUpdate(BaseModel):
 class OrderStatusEvent(BaseModel):
     status: OrderStatus
     changed_at: datetime
+
+
+class WorkspaceItem(OrderItemResponse):
+    name: str
+
+
+class WorkspaceOrder(BaseModel):
+    id: int
+    status: OrderStatus
+    total_price_paise: int
+    created_at: datetime
+    restaurant_name: str
+    pickup_latitude: float | None
+    pickup_longitude: float | None
+    partner_name: str | None
+    assigned_at: datetime | None
+    completed_at: datetime | None
+    items: list[WorkspaceItem]

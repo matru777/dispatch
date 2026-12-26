@@ -18,12 +18,17 @@ def check_database() -> None:
     with connect() as connection:
         version = connection.execute("SHOW server_version").fetchone()[0]
         restaurants = connection.execute(
-            "SELECT id, name, cuisine, is_open, created_at FROM restaurants ORDER BY id"
+            """
+            SELECT id, name, cuisine, is_open, created_at
+            FROM restaurants
+            ORDER BY id
+            """
         ).fetchall()
         menu_items = connection.execute(
             """
             SELECT id, restaurant_id, name, price_paise, is_available
-            FROM menu_items ORDER BY id
+            FROM menu_items
+            ORDER BY id
             """
         ).fetchall()
         if not restaurants or not menu_items:
@@ -37,15 +42,21 @@ def check_database() -> None:
         print(f"Menu sample: {item_name} ({price_paise} paise, restaurant {item_restaurant_id})")
         print(f"Row fingerprint: {sha256(repr((restaurants, menu_items)).encode()).hexdigest()}")
 
+        insert_restaurant = """
+            INSERT INTO restaurants (id, name, cuisine)
+            OVERRIDING SYSTEM VALUE
+            VALUES (%s, %s, %s)
+        """
         expect_violation(
             connection, "Restaurant primary key",
-            "INSERT INTO restaurants (id, name, cuisine) OVERRIDING SYSTEM VALUE VALUES (%s, %s, %s)",
+            insert_restaurant,
             (restaurant_id, "Constraint check", "Indian"), errors.UniqueViolation,
         )
 
         insert_menu_item = """
             INSERT INTO menu_items (id, restaurant_id, name, price_paise)
-            OVERRIDING SYSTEM VALUE VALUES (%s, %s, %s, %s)
+            OVERRIDING SYSTEM VALUE
+            VALUES (%s, %s, %s, %s)
         """
         unused_item_id = menu_items[-1][0] + 1
         unused_restaurant_id = restaurants[-1][0] + 1
@@ -60,7 +71,7 @@ def check_database() -> None:
         )
         expect_violation(
             connection, "Restaurant name NOT NULL",
-            "INSERT INTO restaurants (id, name, cuisine) OVERRIDING SYSTEM VALUE VALUES (%s, %s, %s)",
+            insert_restaurant,
             (unused_restaurant_id, None, "Indian"), errors.NotNullViolation,
         )
         expect_violation(

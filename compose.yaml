@@ -26,5 +26,70 @@ services:
       timeout: 2s
       retries: 10
 
+  kafka:
+    image: apache/kafka:4.1.2
+    profiles: [kafka]
+    environment:
+      CLUSTER_ID: "4L6g3nShT-eMCtK--X86sw"
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: "broker,controller"
+      KAFKA_CONTROLLER_QUORUM_VOTERS: "1@kafka:29093"
+      KAFKA_CONTROLLER_LISTENER_NAMES: "CONTROLLER"
+      KAFKA_INTER_BROKER_LISTENER_NAME: "INTERNAL"
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: "HOST:PLAINTEXT,INTERNAL:PLAINTEXT,CONTROLLER:PLAINTEXT"
+      KAFKA_LISTENERS: "HOST://:9092,INTERNAL://:29092,CONTROLLER://:29093"
+      KAFKA_ADVERTISED_LISTENERS: "HOST://127.0.0.1:59092,INTERNAL://kafka:29092"
+      KAFKA_LOG_DIRS: "/var/lib/kafka/data"
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    ports:
+      - "127.0.0.1:59092:9092"
+    volumes:
+      - kafka_data:/var/lib/kafka/data
+    healthcheck:
+      test: ["CMD", "/opt/kafka/bin/kafka-topics.sh", "--bootstrap-server", "kafka:29092", "--list"]
+      interval: 10s
+      timeout: 8s
+      retries: 8
+      start_period: 20s
+
+  prometheus:
+    image: prom/prometheus:v3.5.1
+    profiles: [observability]
+    ports:
+      - "127.0.0.1:59090:9090"
+    volumes:
+      - ./observability/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - type: bind
+        source: ./.observability-token
+        target: /run/secrets/scrape_token
+        read_only: true
+        bind:
+          create_host_path: false
+      - prometheus_data:/prometheus
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.retention.time=2d"]
+
+  grafana:
+    image: grafana/grafana:12.3.6
+    profiles: [observability]
+    ports:
+      - "127.0.0.1:53000:3000"
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD__FILE: /run/secrets/admin_password
+      GF_AUTH_ANONYMOUS_ENABLED: "false"
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - ./observability/grafana:/etc/grafana/provisioning:ro
+      - type: bind
+        source: ./.observability-grafana-password
+        target: /run/secrets/admin_password
+        read_only: true
+        bind:
+          create_host_path: false
+      - grafana_data:/var/lib/grafana
+
 volumes:
   postgres_data:
+  kafka_data:
+  prometheus_data:
+  grafana_data:

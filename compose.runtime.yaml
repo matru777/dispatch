@@ -1,0 +1,176 @@
+# Use with compose.yaml. The base file remains the host-development configuration.
+x-database: &database
+  POSTGRES_HOST: db
+  POSTGRES_PORT: "5432"
+  POSTGRES_DB: ${POSTGRES_DB:?Set POSTGRES_DB in .env}
+  POSTGRES_USER: ${POSTGRES_USER:?Set POSTGRES_USER in .env}
+  POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+
+x-runtime: &runtime
+  image: dispatch-backend:8.2
+  pull_policy: never
+  init: true
+  restart: unless-stopped
+  stop_grace_period: 25s
+  environment: &runtime-env
+    <<: *database
+    REDIS_URL: redis://redis:6379/0
+    KAFKA_BOOTSTRAP_SERVERS: kafka:29092
+    DELIVERY_LOCATION_FRESHNESS_SECONDS: ${DELIVERY_LOCATION_FRESHNESS_SECONDS:-30}
+    DELIVERY_ASSIGNMENT_RETRY_BASE_SECONDS: ${DELIVERY_ASSIGNMENT_RETRY_BASE_SECONDS:-2}
+    DELIVERY_ASSIGNMENT_RETRY_CAP_SECONDS: ${DELIVERY_ASSIGNMENT_RETRY_CAP_SECONDS:-60}
+    DISPATCH_METRICS_TOKEN: ${DISPATCH_METRICS_TOKEN:-}
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    redis:
+      condition: service_healthy
+    kafka-topics:
+      condition: service_completed_successfully
+
+x-api: &api
+  <<: *runtime
+  command:
+    - python
+    - -m
+    - uvicorn
+    - app.main:app
+    - --host
+    - "0.0.0.0"
+    - --port
+    - "8000"
+    - --ws
+    - websockets-sansio
+    - --proxy-headers
+    - --forwarded-allow-ips
+    - ${DISPATCH_PROXY_IP:-172.30.79.2}
+    - --no-access-log
+    - --timeout-graceful-shutdown
+    - "15"
+  environment: &api-env
+    <<: *runtime-env
+    AUTH_JWT_SECRET: ${AUTH_JWT_SECRET:?Set AUTH_JWT_SECRET in the runtime environment}
+    AUTH_ACCESS_TTL_SECONDS: ${AUTH_ACCESS_TTL_SECONDS:-900}
+    DISPATCH_API_ROOT_PATH: /api
+    DISPATCH_ENV: local
+    DELIVERY_TRACKING_ENABLED: ${DISPATCH_CONTAINER_TRACKING_ENABLED:-true}
+    DELIVERY_TRACKING_REFRESH_SECONDS: ${DELIVERY_TRACKING_REFRESH_SECONDS:-5}
+    KAFKA_ORDER_EVENTS_ENABLED: "true"
+    REDIS_CACHE_TTL_SECONDS: ${REDIS_CACHE_TTL_SECONDS:-60}
+    REDIS_CACHE_NEGATIVE_TTL_SECONDS: ${REDIS_CACHE_NEGATIVE_TTL_SECONDS:-10}
+    REDIS_CACHE_TTL_JITTER_SECONDS: ${REDIS_CACHE_TTL_JITTER_SECONDS:-10}
+    REDIS_RATE_LIMIT_ENABLED: ${DISPATCH_CONTAINER_RATE_LIMIT_ENABLED:-false}
+    REDIS_RATE_LIMIT_CAPACITY: ${REDIS_RATE_LIMIT_CAPACITY:-60}
+    REDIS_RATE_LIMIT_REFILL_PER_SECOND: ${REDIS_RATE_LIMIT_REFILL_PER_SECOND:-10}
+  networks: [default, edge]
+  healthcheck:
+    test: [CMD, python, -c, "from urllib.request import urlopen; urlopen('http://127.0.0.1:8000/health', timeout=2).close()"]
+    interval: 5s
+    timeout: 3s
+    start_period: 10s
+    retries: 6
+
+x-worker: &worker
+  <<: *runtime
+  environment:
+    <<: *runtime-env
+    DISPATCH_WORKER_METRICS_HOST: "0.0.0.0"
+    DISPATCH_WORKER_METRICS_PORT: "9100"
+
+services:
+  db:
+    ports: !reset []
+  redis:
+    ports: !reset []
+  kafka:
+    ports: !reset []
+
+  migrate:
+    <<: *runtime
+    build: .
+    command: [python, -m, database.setup_db]
+    restart: "no"
+    environment: *database
+    depends_on:
+      db:
+        condition: service_healthy
+
+  kafka-topics:
+    image: apache/kafka:4.1.2
+    restart: "no"
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic dispatch.order.events --partitions 3 --replication-factor 1
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:29092 --create --if-not-exists --topic dispatch.order.events.dlq --partitions 1 --replication-factor 1
+
+  api:
+    <<: *api
+    environment:
+      <<: *api-env
+      DISPATCH_METRICS_DB_SNAPSHOT: "true"
+
+  api-2:
+    <<: *api
+    profiles: [balanced]
+    environment:
+      <<: *api-env
+      DISPATCH_METRICS_DB_SNAPSHOT: "false"
+
+  frontend:
+    build: frontend
+    init: true
+    restart: unless-stopped
+    environment:
+      DISPATCH_EDGE_GATEWAY: ${DISPATCH_EDGE_GATEWAY:-172.30.79.1}
+      NGINX_ENVSUBST_FILTER: "^DISPATCH_EDGE_GATEWAY$"
+    ports:
+      - "127.0.0.1:${DISPATCH_HTTP_PORT:-8080}:8080"
+    networks:
+      edge:
+        ipv4_address: ${DISPATCH_PROXY_IP:-172.30.79.2}
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: [CMD, wget, -q, -O, /dev/null, "http://127.0.0.1:8080/api/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 6
+
+  outbox:
+    <<: *worker
+    command: [python, -m, app.workers.outbox_relay]
+  notifications:
+    <<: *worker
+    command: [python, -m, app.workers.order_event_worker, notifications]
+  analytics:
+    <<: *worker
+    command: [python, -m, app.workers.order_event_worker, analytics]
+  assignment-consumer:
+    <<: *worker
+    command: [python, -m, app.workers.order_event_worker, delivery-assignment]
+  assignment-jobs:
+    <<: *worker
+    command: [python, -m, app.workers.delivery_assignment_worker]
+
+  prometheus:
+    networks: [default, monitor]
+    volumes:
+      - ./observability/prometheus.runtime.yml:/etc/prometheus/prometheus.yml:ro
+  grafana:
+    networks: [monitor]
+
+networks:
+  default:
+    internal: true
+  monitor:
+  edge:
+    ipam:
+      config:
+        - subnet: ${DISPATCH_EDGE_SUBNET:-172.30.79.0/28}
+          ip_range: ${DISPATCH_EDGE_API_RANGE:-172.30.79.8/29}
+          gateway: ${DISPATCH_EDGE_GATEWAY:-172.30.79.1}

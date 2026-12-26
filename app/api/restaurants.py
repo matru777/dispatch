@@ -8,9 +8,9 @@ from app.services import restaurants
 
 router = APIRouter()
 
-RESTAURANT_LIST = TypeAdapter(list[RestaurantResponse])
-RESTAURANT = TypeAdapter(RestaurantResponse)
-MENU = TypeAdapter(list[MenuItemResponse])
+RESTAURANT_LIST_ADAPTER = TypeAdapter(list[RestaurantResponse])
+RESTAURANT_ADAPTER = TypeAdapter(RestaurantResponse)
+MENU_ADAPTER = TypeAdapter(list[MenuItemResponse])
 
 
 @router.get("/restaurants", response_model=list[RestaurantResponse])
@@ -19,7 +19,7 @@ async def list_restaurants(request: Request):
     return await get_or_load(
         state.redis_client,
         "dispatch:restaurants:list",
-        RESTAURANT_LIST,
+        RESTAURANT_LIST_ADAPTER,
         lambda: restaurants.list_restaurants(state.db_pool),
         ttl=state.cache_ttl,
         jitter=state.cache_ttl_jitter,
@@ -32,7 +32,7 @@ async def get_restaurant(restaurant_id: int, request: Request):
     restaurant = await get_or_load(
         state.redis_client,
         f"dispatch:restaurants:{restaurant_id}",
-        RESTAURANT,
+        RESTAURANT_ADAPTER,
         lambda: restaurants.get_restaurant(state.db_pool, restaurant_id),
         ttl=state.cache_ttl,
         negative_ttl=state.cache_negative_ttl,
@@ -49,7 +49,7 @@ async def get_menu(restaurant_id: int, request: Request):
     menu = await get_or_load(
         state.redis_client,
         menu_cache_key(restaurant_id),
-        MENU,
+        MENU_ADAPTER,
         lambda: restaurants.get_menu(state.db_pool, restaurant_id),
         ttl=state.cache_ttl,
         negative_ttl=state.cache_negative_ttl,

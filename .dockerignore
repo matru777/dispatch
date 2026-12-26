@@ -1,0 +1,11 @@
+**
+!Dockerfile
+!requirements.txt
+!requirements-kafka.txt
+!app/
+!app/**
+!database/
+!database/**
+**/__pycache__
+**/*.pyc
+**/.env*

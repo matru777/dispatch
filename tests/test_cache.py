@@ -296,7 +296,8 @@ class MenuInvalidationTests(OrderTestCase):
 
     def change_status(self, order_id, expected, status):
         return self.client.patch(
-            f"/orders/{order_id}/status", json={"expected_status": expected, "status": status}
+            f"/orders/{order_id}/status", json={"expected_status": expected, "status": status},
+            headers=self.status_headers(order_id, status),
         )
 
     def test_direct_placement_refreshes_only_the_affected_restaurant_menu(self):

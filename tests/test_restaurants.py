@@ -33,7 +33,14 @@ class RestaurantIntegrationTests(unittest.TestCase):
         with connect() as connection, connection.cursor(row_factory=dict_row) as cursor:
             cursor.execute("SELECT id FROM restaurants ORDER BY id")
             cls.restaurant_ids = [row["id"] for row in cursor.fetchall()]
-            cursor.execute("SELECT * FROM restaurants WHERE name = %s", ("Monsoon Tiffin Room",))
+            cursor.execute(
+                """
+                SELECT id, name, cuisine, is_open, created_at
+                FROM restaurants
+                WHERE name = %s
+                """,
+                ("Monsoon Tiffin Room",),
+            )
             cls.restaurant = cursor.fetchone()
             if cls.restaurant is None:
                 raise RuntimeError("Run python -m database.setup_db before running the integration tests")

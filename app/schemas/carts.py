@@ -4,7 +4,8 @@ from typing import Literal
 from pydantic import BaseModel
 
 from app.schemas.orders import ItemQuantity, OrderItemResponse, OrderResponse
-from app.services.carts import PaymentOutcome
+
+PaymentOutcome = Literal["SUCCESS", "FAILURE"]
 
 
 class CartQuantityUpdate(BaseModel):

@@ -84,7 +84,7 @@ class CartIntegrationTests(OrderTestCase):
 
     def test_cart_validation_and_restaurant_switch(self):
         items_path = f"{self.cart_path}/items"
-        self.assertEqual(self.client.get(f"/customers/{MISSING_ID}/cart").status_code, 404)
+        self.assertEqual(self.client.get(f"/customers/{MISSING_ID}/cart").status_code, 403)
         self.assertEqual(self.client.post(items_path, json={"menu_item_id": MISSING_ID, "quantity": 1}).status_code, 404)
         for quantity in (0, True, 2**31):
             with self.subTest(quantity=quantity):

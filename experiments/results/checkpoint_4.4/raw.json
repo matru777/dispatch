@@ -1,0 +1,48 @@
+{
+  "source_records": 5,
+  "crash_exit_code": 24,
+  "offsets_after_crash": {
+    "notifications": null,
+    "analytics": null
+  },
+  "database_after_crash": {
+    "markers": {
+      "notifications": 1
+    },
+    "notifications": 1,
+    "counters": {}
+  },
+  "duplicate_skips": 3,
+  "offsets_while_dlq_missing": {
+    "notifications": 2,
+    "analytics": 2
+  },
+  "offsets_after_dlq_recovery": {
+    "notifications": 4,
+    "analytics": 4
+  },
+  "offsets_during_postgresql_outage": {
+    "notifications": 4,
+    "analytics": 4
+  },
+  "offsets_after_postgresql_recovery": {
+    "notifications": 5,
+    "analytics": 5
+  },
+  "terminated_test_database_sessions": 2,
+  "final_database": {
+    "markers": {
+      "notifications": 3,
+      "analytics": 3
+    },
+    "notifications": 3,
+    "counters": {
+      "ORDER_STATUS_CHANGED": 1,
+      "ORDER_PLACED": 2
+    }
+  },
+  "dead_letters": 2,
+  "dead_letter_source_offset": 2,
+  "dead_letter_bytes_preserved": true,
+  "logged_retries": 4
+}

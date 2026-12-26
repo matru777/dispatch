@@ -66,23 +66,49 @@ RESTAURANTS = (
 
 def setup_database() -> None:
     schema = Path(__file__).with_name("schema.sql").read_text(encoding="utf-8")
+    outbox_migration = Path(__file__).with_name("0043_outbox_events.sql").read_text(encoding="utf-8")
+    consumer_migration = Path(__file__).with_name("0044_consumer_processing.sql").read_text(encoding="utf-8")
+    idempotency_migration = Path(__file__).with_name("0045_api_idempotency.sql").read_text(encoding="utf-8")
+    delivery_migration = Path(__file__).with_name("0051_delivery_partners.sql").read_text(encoding="utf-8")
+    assignment_migration = Path(__file__).with_name("0052_delivery_assignments.sql").read_text(encoding="utf-8")
+    jobs_migration = Path(__file__).with_name("0053_delivery_assignment_jobs.sql").read_text(encoding="utf-8")
+    accounts_migration = Path(__file__).with_name("0060_user_accounts.sql").read_text(encoding="utf-8")
     restaurants_inserted = 0
     menu_items_inserted = 0
 
     with connect() as connection, connection.cursor() as cursor:
-        # A transaction-scoped lock keeps two setup runs from seeding at once.
+        # Serialize schema setup and seeding.
         cursor.execute("SELECT pg_advisory_xact_lock(101)")
         cursor.execute(schema)
+        cursor.execute(outbox_migration)
+        cursor.execute(consumer_migration)
+        cursor.execute(idempotency_migration)
+        cursor.execute(delivery_migration)
+        cursor.execute(assignment_migration)
+        cursor.execute(jobs_migration)
+        cursor.execute(accounts_migration)
 
+        # Seed missing customers.
         cursor.executemany(
-            "INSERT INTO customers (name, email) VALUES (%s, %s) ON CONFLICT (email) DO NOTHING",
+            """
+            INSERT INTO customers (name, email)
+            VALUES (%s, %s)
+            ON CONFLICT (email) DO NOTHING
+            """,
             CUSTOMERS,
         )
         customers_inserted = cursor.rowcount
 
+        # Find or create restaurants.
         for restaurant_name, cuisine, menu in RESTAURANTS:
             cursor.execute(
-                "SELECT id FROM restaurants WHERE name = %s ORDER BY id LIMIT 2",
+                """
+                SELECT id
+                FROM restaurants
+                WHERE name = %s
+                ORDER BY id
+                LIMIT 2
+                """,
                 (restaurant_name,),
             )
             matches = cursor.fetchall()
@@ -93,19 +119,27 @@ def setup_database() -> None:
                 restaurant_id = matches[0][0]
             else:
                 cursor.execute(
-                    "INSERT INTO restaurants (name, cuisine) VALUES (%s, %s) RETURNING id",
+                    """
+                    INSERT INTO restaurants (name, cuisine)
+                    VALUES (%s, %s)
+                    RETURNING id
+                    """,
                     (restaurant_name, cuisine),
                 )
                 restaurant_id = cursor.fetchone()[0]
                 restaurants_inserted += 1
 
+            # Fill missing menu items.
             for item_name, price_paise in menu:
                 cursor.execute(
                     """
                     INSERT INTO menu_items (restaurant_id, name, price_paise)
                     SELECT %s, %s, %s
                     WHERE NOT EXISTS (
-                        SELECT 1 FROM menu_items WHERE restaurant_id = %s AND name = %s
+                        SELECT 1
+                        FROM menu_items
+                        WHERE restaurant_id = %s
+                          AND name = %s
                     )
                     """,
                     (restaurant_id, item_name, price_paise, restaurant_id, item_name),

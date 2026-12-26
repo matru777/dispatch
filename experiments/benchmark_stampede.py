@@ -11,10 +11,10 @@ from uuid import uuid4
 
 import httpx2
 
-from app.services import restaurants
 from app.core.cache import logger, menu_cache_key
 from app.core.db import connect
 from app.main import app, lifespan
+from app.services import restaurants
 
 
 REQUESTS = 100
@@ -62,16 +62,28 @@ async def benchmark(label):
     with connect() as connection:
         postgres_version = connection.execute("SHOW server_version").fetchone()[0]
         restaurant_id = connection.execute(
-            "INSERT INTO restaurants (name, cuisine) VALUES (%s, %s) RETURNING id",
+            """
+            INSERT INTO restaurants (name, cuisine)
+            VALUES (%s, %s)
+            RETURNING id
+            """,
             (f"Stampede benchmark {uuid4().hex}", "Indian"),
         ).fetchone()[0]
         item_id = connection.execute(
-            "INSERT INTO menu_items (restaurant_id, name, price_paise) VALUES (%s, %s, %s) RETURNING id",
+            """
+            INSERT INTO menu_items (restaurant_id, name, price_paise)
+            VALUES (%s, %s, %s)
+            RETURNING id
+            """,
             (restaurant_id, "Benchmark menu item", 12000),
         ).fetchone()[0]
     expected_menu = [{
-        "id": item_id, "restaurant_id": restaurant_id, "name": "Benchmark menu item",
-        "price_paise": 12000, "is_available": True, "stock": 20,
+        "id": item_id,
+        "restaurant_id": restaurant_id,
+        "name": "Benchmark menu item",
+        "price_paise": 12000,
+        "is_available": True,
+        "stock": 20,
     }]
     key = menu_cache_key(restaurant_id)
     path = f"/restaurants/{restaurant_id}/menu"
@@ -96,10 +108,15 @@ async def benchmark(label):
             connection.execute("DELETE FROM restaurants WHERE id = %s", (restaurant_id,))
 
     return {
-        "label": label, "requests_per_trial": REQUESTS, "warmup_requests": WARMUP_REQUESTS,
-        "artificial_loader_delay_seconds": LOAD_DELAY, "redis_version": redis_version,
-        "postgresql_version": postgres_version, "cache_ttl_seconds": app.state.cache_ttl,
-        "warmup": warmup, "trials": trials,
+        "label": label,
+        "requests_per_trial": REQUESTS,
+        "warmup_requests": WARMUP_REQUESTS,
+        "artificial_loader_delay_seconds": LOAD_DELAY,
+        "redis_version": redis_version,
+        "postgresql_version": postgres_version,
+        "cache_ttl_seconds": app.state.cache_ttl,
+        "warmup": warmup,
+        "trials": trials,
     }
 
 

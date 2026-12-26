@@ -11,7 +11,8 @@ from tests.test_orders import MISSING_ID, OrderTestCase
 class OrderLifecycleTests(OrderTestCase):
     def change_status(self, order_id, expected, status):
         return self.client.patch(
-            f"/orders/{order_id}/status", json={"expected_status": expected, "status": status}
+            f"/orders/{order_id}/status", json={"expected_status": expected, "status": status},
+            headers=self.status_headers(order_id, status),
         )
 
     def history(self, order_id):
@@ -42,6 +43,8 @@ class OrderLifecycleTests(OrderTestCase):
         order_id = order["id"]
         statuses = ["PLACED", "ACCEPTED", "PREPARING", "READY", "OUT_FOR_DELIVERY", "DELIVERED"]
         for previous, following in zip(statuses, statuses[1:]):
+            if following == "OUT_FOR_DELIVERY":
+                self.attach_rider(order_id)
             response = self.change_status(order_id, previous, following)
             self.assertEqual(response.status_code, 200, response.text)
             self.assertEqual(response.json()["status"], following)

@@ -1,0 +1,221 @@
+{
+  "sequential": {
+    "count": 7,
+    "median_ms": 437.549,
+    "p95_ms": 472.683,
+    "p99_ms": 472.683,
+    "seconds": 3.4576198000004297,
+    "completed_per_second": 2.0245140891428055,
+    "unexpected_error_rate": 0.0,
+    "samples": [
+      {
+        "order_id": 4,
+        "partner_id": 4,
+        "milliseconds": 264.614,
+        "attempts": 1
+      },
+      {
+        "order_id": 5,
+        "partner_id": 5,
+        "milliseconds": 437.549,
+        "attempts": 1
+      },
+      {
+        "order_id": 6,
+        "partner_id": 6,
+        "milliseconds": 448.034,
+        "attempts": 1
+      },
+      {
+        "order_id": 7,
+        "partner_id": 7,
+        "milliseconds": 472.683,
+        "attempts": 1
+      },
+      {
+        "order_id": 8,
+        "partner_id": 8,
+        "milliseconds": 430.986,
+        "attempts": 1
+      },
+      {
+        "order_id": 9,
+        "partner_id": 9,
+        "milliseconds": 440.016,
+        "attempts": 1
+      },
+      {
+        "order_id": 10,
+        "partner_id": 10,
+        "milliseconds": 432.097,
+        "attempts": 1
+      }
+    ]
+  },
+  "concurrent": {
+    "count": 24,
+    "median_ms": 427.7075,
+    "p95_ms": 488.162,
+    "p99_ms": 498.662,
+    "seconds": 0.677708100000018,
+    "completed_per_second": 35.41347668708602,
+    "unexpected_error_rate": 0.0,
+    "samples": [
+      {
+        "order_id": 11,
+        "partner_id": 16,
+        "milliseconds": 397.498,
+        "attempts": 1
+      },
+      {
+        "order_id": 12,
+        "partner_id": 11,
+        "milliseconds": 353.047,
+        "attempts": 1
+      },
+      {
+        "order_id": 13,
+        "partner_id": 13,
+        "milliseconds": 366.922,
+        "attempts": 1
+      },
+      {
+        "order_id": 14,
+        "partner_id": 14,
+        "milliseconds": 377.879,
+        "attempts": 1
+      },
+      {
+        "order_id": 15,
+        "partner_id": 17,
+        "milliseconds": 396.233,
+        "attempts": 1
+      },
+      {
+        "order_id": 16,
+        "partner_id": 12,
+        "milliseconds": 363.315,
+        "attempts": 1
+      },
+      {
+        "order_id": 17,
+        "partner_id": 15,
+        "milliseconds": 380.207,
+        "attempts": 1
+      },
+      {
+        "order_id": 18,
+        "partner_id": 19,
+        "milliseconds": 405.391,
+        "attempts": 1
+      },
+      {
+        "order_id": 19,
+        "partner_id": 20,
+        "milliseconds": 417.926,
+        "attempts": 1
+      },
+      {
+        "order_id": 20,
+        "partner_id": 18,
+        "milliseconds": 404.732,
+        "attempts": 1
+      },
+      {
+        "order_id": 21,
+        "partner_id": 23,
+        "milliseconds": 431.659,
+        "attempts": 1
+      },
+      {
+        "order_id": 22,
+        "partner_id": 25,
+        "milliseconds": 444.279,
+        "attempts": 1
+      },
+      {
+        "order_id": 23,
+        "partner_id": 26,
+        "milliseconds": 455.665,
+        "attempts": 1
+      },
+      {
+        "order_id": 24,
+        "partner_id": 21,
+        "milliseconds": 416.377,
+        "attempts": 1
+      },
+      {
+        "order_id": 25,
+        "partner_id": 24,
+        "milliseconds": 441.884,
+        "attempts": 1
+      },
+      {
+        "order_id": 26,
+        "partner_id": 22,
+        "milliseconds": 423.756,
+        "attempts": 1
+      },
+      {
+        "order_id": 27,
+        "partner_id": 32,
+        "milliseconds": 488.162,
+        "attempts": 1
+      },
+      {
+        "order_id": 28,
+        "partner_id": 31,
+        "milliseconds": 480.389,
+        "attempts": 1
+      },
+      {
+        "order_id": 29,
+        "partner_id": 27,
+        "milliseconds": 452.846,
+        "attempts": 1
+      },
+      {
+        "order_id": 30,
+        "partner_id": 30,
+        "milliseconds": 479.04,
+        "attempts": 1
+      },
+      {
+        "order_id": 31,
+        "partner_id": 29,
+        "milliseconds": 463.895,
+        "attempts": 1
+      },
+      {
+        "order_id": 32,
+        "partner_id": 28,
+        "milliseconds": 461.448,
+        "attempts": 1
+      },
+      {
+        "order_id": 33,
+        "partner_id": 34,
+        "milliseconds": 498.662,
+        "attempts": 1
+      },
+      {
+        "order_id": 34,
+        "partner_id": 33,
+        "milliseconds": 485.632,
+        "attempts": 1
+      }
+    ]
+  },
+  "active_assignments": 34,
+  "duplicate_active_assignments": 0,
+  "broker_unreachable_then_recovered": true,
+  "kafka_recovery_order": 1,
+  "crash_and_database_recovery": {
+    "order_id": 3,
+    "partner_id": 3,
+    "milliseconds": 4391.493,
+    "attempts": 2
+  },
+  "worker_loops_in_timed_phases": 2
+}
