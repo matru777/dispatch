@@ -1,14 +1,12 @@
 # Dispatch
 
-Dispatch is an event-driven food delivery backend with a React interface for customers, restaurants, riders, and admins. Checkout commits inventory and order events together in PostgreSQL. Kafka drives background dispatch, while Redis GEO finds nearby riders and Redis Pub/Sub carries tracking signals across API replicas.
+Dispatch is an event-driven food delivery backend that takes an order from checkout through restaurant preparation, automatic rider assignment, and live delivery tracking. FastAPI handles authenticated requests and commits business changes and outbox events in PostgreSQL. Kafka consumers process those events in the background, while Redis coordinates cached reads, nearby rider discovery, and WebSocket updates across API replicas. A React frontend serves customers, restaurants, riders, and admins.
 
 ## Screenshots
 
 | Customer | Live delivery tracking |
 | --- | --- |
 | [![Restaurant browsing](frontend/docs/screenshots/customer.png)](frontend/docs/screenshots/customer.png) | [![Order tracking map](frontend/docs/screenshots/tracking.png)](frontend/docs/screenshots/tracking.png) |
-
-[![Dispatch Grafana dashboard](docs/grafana-dashboard.png)](docs/grafana-dashboard.png)
 
 [Restaurant, rider, and admin screens](frontend/README.md#screenshots)
 
@@ -45,16 +43,17 @@ flowchart LR
 
 The outbox and job queue share the business database. The assignment worker uses Redis to find candidates and PostgreSQL to reserve a rider. The Compose stack runs on one machine.
 
-## Key engineering decisions
+## Engineering highlights
 
-| Problem | Approach |
-| --- | --- |
-| Concurrent checkout | Conditional stock updates and row locks prevent overselling. The idempotency response and outbox event commit with the order. |
-| Event recovery | The relay retries unpublished rows. Consumers deduplicate database effects before advancing Kafka offsets. |
-| Rider assignment | Redis GEO narrows the search. PostgreSQL rechecks eligibility and enforces one active assignment per rider. Expiring job leases allow recovery after a worker stops. |
-| Live tracking | Redis signals the order’s WebSocket subscribers. They read the latest authorized location from PostgreSQL and poll after missed updates. |
+- **Order correctness and HTTP retries.** Checkout locks the cart and deducts inventory with conditional PostgreSQL updates in a consistent item order. Order, payment, history, and outbox writes commit together. A customer-scoped idempotency key saves the response in the same transaction. Repeating the request returns that response, and reusing the key with a changed payload returns a conflict.
+- **Caching and traffic control.** Restaurant reads use Redis cache-aside with post-commit menu invalidation. Short per-key leases limit duplicate database queries on a cache miss, and TTL jitter spreads out expirations. When enabled, a Lua-backed token bucket applies one shared rate limit per client IP across replicas.
+- **Event delivery and replay.** The transactional outbox preserves events during a Kafka outage. The relay publishes with the order ID as the message key and retries unpublished rows. Independent consumers deduplicate database effects before committing Kafka offsets, retry transient failures, and send malformed events to a dead-letter topic.
+- **Rider discovery and job recovery.** Redis GEO narrows the search to nearby riders. Location versions prevent late updates from overwriting newer index entries, and a reconciliation command rebuilds the index from PostgreSQL. READY events enqueue durable assignment jobs with expiring worker leases. PostgreSQL rechecks eligibility and enforces one active assignment per rider.
+- **Live tracking.** An order-scoped WebSocket sends the latest authorized location from PostgreSQL. Redis Pub/Sub signals updates across replicas, while periodic polling and a fresh snapshot on reconnect cover missed signals.
+- **Authentication and resource authorization.** Argon2id hashes passwords. Expiring JWTs identify authenticated accounts, and the API checks roles and ownership on protected resources. Tracking uses a short-lived order-scoped session with local and origin checks.
+- **Operations.** Docker Compose runs Nginx, one or two FastAPI replicas, and separate workers. Structured logs include request IDs, and Prometheus and Grafana expose request, queue, and worker metrics. GitHub Actions runs backend and frontend checks and builds both images.
 
-[Execution flows, caching, security, and operational trade-offs](docs/ARCHITECTURE.md)
+[Execution flows and design trade-offs](docs/ARCHITECTURE.md)
 
 ## Performance and reliability
 
