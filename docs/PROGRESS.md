@@ -241,3 +241,232 @@ Order placement and checkout still share `insert_order()`. The service now names
 | Artifacts and dependencies | Both historical stampede JSON files matched their Git checkpoint contents after Git line-ending normalization. Historical reports retain their measurements under `experiments/results/`. `pip check` passed. |
 
 Authentication remains deferred, and Dispatch stays local-only. These smoke runs provide execution checks on the current stack. The historical benchmark results describe their respective checkpoints and workloads. Use the [root-level commands](../README.md) to reproduce the checks.
+
+## Backend code-quality review
+
+Saved the modular backend in Git commit `d0d09c3` before editing. Reformatted nontrivial SQL in the services, schema, setup, and probes. The query comparison matched 44 statements after accounting for whitespace and clearer table aliases. Checkout now assigns payment values in the success and decline branches. The cache write path presents positive, negative, and uncached results as three explicit cases. Removed duplicate probe SQL and kept the same module layout and dependencies.
+
+- All 71 existing tests passed before the review and all 71 passed afterward. The test files match the baseline. The OpenAPI response matched byte for byte across 14 operations.
+- The eight live HTTP tests passed with Redis stopped before startup and with Redis stopped after startup. An immediate restart probe missed the cache hit. On the repeat, after Redis reported healthy, the same Uvicorn process logged a cache hit and returned the same restaurant list. Both containers were healthy at the end.
+- Ordered PostgreSQL row fingerprints matched across all ten tables, including 3 customers, 10 restaurants, 60 menu items, and 1,200 total stock units. The schema changes were whitespace only. Setup inserted the full seed in an isolated schema on the first run and inserted zero rows on the second. The isolated schema was rolled back.
+- The database constraint probe and `pip check` passed. The stampede smoke run observed one PostgreSQL retrieval and zero errors in each of three 100-request bursts. The historical benchmark reports and raw results match the Git baseline.
+
+Shared transaction ownership keeps checkout atomic, and ordered row locks and expected-status predicates protect concurrent writes. Cache lease expiry, ownership checks, and bounded wait support recovery from Redis failures. Concurrent reads can still repopulate stale menu data after invalidation, as documented above. [Permanent coding standards](../AGENTS.md)
+
+## Checkpoint 3.5 — Distributed token bucket rate limiting
+
+Added opt-in HTTP middleware using the existing async Redis client. Each connection IP uses one shared Redis bucket across business routes. The Lua script uses Redis server time to refill fractional tokens, enforce capacity, consume one token when available and expire inactive state. Requests over the limit receive `429` with a whole-second `Retry-After`. Health and API documentation routes are exempt. The local Uvicorn command disables proxy-header rewriting so the bucket follows the peer address.
+
+All 84 tests passed in 43.048 seconds, including the 71 prior integration tests and 13 new tests. With a four-token budget and negligible refill, the concurrent test admitted four of 100 requests and rejected 96. The tests also verified fractional refill, the capacity cap, independent IPs, shared state across independent Redis clients, expiry, exempt routes, cache-hit enforcement and Redis error fallback. `pip check` and Python compilation passed.
+
+Two independently started Uvicorn processes shared a two-token loopback budget. Changing `X-Forwarded-For` on each request still yielded `200`, `200`, then `429` with `Retry-After: 1000`. Health returned `200`. With the Redis container stopped, restaurant and customer order reads returned `200` and logged the fail-open warning. Both services were healthy afterward, and the PostgreSQL row snapshot matched across all ten tables.
+
+The local benchmark issued 900 requests in three trials with a 30-token bucket and a 10-token-per-second refill. It recorded 127 admissions, 773 rejections and zero unexpected errors. Trial medians ranged from 141.99 to 189.06 ms, and p95 ranged from 267.04 to 613.75 ms. Admission stayed within the Redis-time bound in each trial, including refill during the waves. [Methodology, per-trial results and raw samples](../experiments/results/checkpoint_3.5/README.md)
+
+Shared IPs share a budget. Redis outages suspend enforcement, and loss of bucket state restores the initial burst. Workers must agree on the rate settings and share the same Redis database. Rate limiting remains disabled by default.
+
+## Checkpoint 4.1 — Kafka infrastructure and producer-consumer demo
+
+Added the opt-in `kafka` Compose profile with the pinned official JVM image `apache/kafka:4.1.2`. Node 1 runs both KRaft roles. Docker exposes the `HOST` listener at `127.0.0.1:59092` on Windows. The broker advertises that same address to host clients and `kafka:29092` to Compose clients. KRaft controller traffic uses the unpublished `kafka:29093` endpoint. The health check queries the broker from inside Docker. Kafka log data and KRaft metadata use the named volume `dispatch_kafka_data`. [Apache Kafka image documentation](https://kafka.apache.org/41/getting-started/docker/)
+
+Installed the `aiokafka==0.15.0` CPython 3.12 Windows AMD64 wheel in the project virtual environment using `requirements-kafka.txt`. The FastAPI application imports neither Kafka experiment nor the Kafka client. The producer JSON-encodes each fictional event, uses the order ID as its key, and waits for acknowledgment with `acks="all"`. The consumer decodes the JSON and reads partition `0` from an explicit offset without committing progress. [aiokafka release files](https://pypi.org/project/aiokafka/0.15.0/#files)
+
+| Verification | Observed result |
+| --- | --- |
+| Health and topic creation | Kafka reached healthy status. Two executions of `--create --if-not-exists` succeeded, and the description showed one partition and one replica. The topic CLI printed its general metric-name warning about periods and underscores. |
+| Host producer and consumer | The producer exited after three broker acknowledgments. A separate consumer then returned the same keys and JSON at offsets `0`, `1` and `2` in partition `0`. |
+| Persistence | A normal Compose restart changed the Kafka start time. The container and volume stayed the same. A new consumer read the same three retained records at the same offsets. |
+| Cleanup and deadlines | Both client scripts exited without unclosed-resource warnings under asyncio debug mode. Reading at the next unwritten offset exited with a timeout in 15.982 seconds including process startup and cleanup. Both scripts also exited with bootstrap errors in under three seconds when pointed to an unreachable loopback broker. |
+| API and regressions | `/health` and `/restaurants` returned `200` with Kafka running and after a fresh FastAPI start with Kafka stopped. All 84 existing tests passed in 31.851 seconds with Kafka stopped. `pip check` and Python compilation passed. |
+| Data and historical results | PostgreSQL and Redis kept their container IDs and start times. All ten PostgreSQL table fingerprints and all historical benchmark artifact hashes matched. All three services were healthy afterward. |
+
+The acknowledged and replayed sequence was `demo-1001 order.placed`, `demo-1002 order.placed`, and `demo-1001 order.accepted`. A single replica gives no broker failover. Repeated producer runs append further demo events, and each consumer run reads the selected offset range independently. [Setup, listener details, and replay commands](LOCAL_DEVELOPMENT.md#local-kafka-demo)
+
+## Checkpoint 4.2 — Event-driven order processing
+
+Created `dispatch.order.events` with three partitions and one replica. Both runs of `--create --if-not-exists` succeeded. `dispatch.demo.events` kept its single partition and the demo scripts stayed intact.
+
+The opt-in FastAPI producer uses one aiokafka client per process. Direct orders and successful checkouts emit `ORDER_PLACED`, and successful transitions emit `ORDER_STATUS_CHANGED`. The routes call the publisher after the PostgreSQL connection context commits. Keys are decimal order IDs, and values are versioned JSON with a UUID and UTC timestamp. The notification and analytics workers use separate groups and commit the next offset after validating and logging each event.
+
+| Verification | Observed result |
+| --- | --- |
+| Focused and regression tests | 8 focused tests passed. Full discovery passed all 92 tests in 31.954 seconds with Kafka stopped, including all 84 existing tests. Tests covered optional startup, serialization, commit visibility from a separate PostgreSQL connection, omitted events on rollback or rejection, cancellation, and send failure. |
+| Enabled startup with real Kafka stopped | The producer logged a connection failure and degraded in 2.330 seconds. FastAPI imports leave aiokafka unloaded when publication is disabled. |
+| Live publication and workers | An isolated topic received four real API events: a direct placement, acceptance, cancellation, and a checkout placement. The direct order's three records used partition 2 at offsets 0–2, and checkout used partition 0 at offset 0. Both worker roles independently processed all four, shut down on SIGINT, and committed next offsets `{0: 1, 2: 3}`. |
+| Controlled dual-write failure | A committed direct order used an intentionally missing isolated destination. Kafka publication hit the two-second deadline, the log included the order and event IDs, and the API returned `201`. A separate PostgreSQL query still found the order in `PLACED`. |
+| Key and group behavior | Twelve pairs of keyed records used all three partitions; both records for each key shared a partition and had consecutive append offsets. Two same-group consumers split ownership 1+2 and read 8+16 records. Another group read all 24 independently. The restarted first group read the new record at partition 0, offset 10. |
+
+The group test briefly logged coordinator discovery and rebalance warnings before assignment settled. Verification topics and database fixtures were isolated and cleaned up. The existing seed rows and historical benchmark hashes matched after testing, and `pip check` and compilation passed.
+
+Kafka preserves append order within a partition. Concurrent request handlers can append in a different order from their database commits. Publication remains a second write, so an event can be missing or its delivery uncertain after a successful order. Logs can be repeated if a worker stops before committing. [Setup, event examples, and reproduction](LOCAL_DEVELOPMENT.md#order-events-and-workers)
+
+## Checkpoint 4.3 — Transactional outbox
+
+Applied the idempotent outbox migration twice. Direct placement, successful checkout, status transitions, and cancellation now insert their events in the same PostgreSQL transaction when event integration is enabled. FastAPI only reads the enqueue flag and uses PostgreSQL for this path. The separate relay uses the existing Kafka client configuration with producer idempotency enabled.
+
+Each relay claims one due row with `FOR UPDATE OF pending SKIP LOCKED`, excluding orders with an earlier unpublished event. The Kafka wait holds only the outbox row lock. The relay marks an event after acknowledgment and records failed sends with exponential backoff capped at 60 seconds. A timed-out producer delivery can stay in flight. That relay waits outside PostgreSQL before sending another record.
+
+| Verification | Observed result |
+| --- | --- |
+| Focused tests | All 11 passed, including rollback after a real outbox insert, same-order gating, work sharing, retry scheduling and the 60-second cap. |
+| Full regression | All 95 tests passed in 39.400 seconds with Kafka stopped. This includes the 92 existing cases with the direct-publication cases updated and 3 new relay cases. `pip check` and compilation passed. |
+| Kafka outage and recovery | 21 orders committed while Kafka was stopped. All 42 pending events from both phases survived an API restart. Two real relay loops published 21 each after Kafka recovered. |
+| Crash after Kafka acknowledgment | The relay process exited with code 23 before marking the row. A new producer resent the same event ID, key, and payload. Kafka held 44 records for 43 event IDs, including the duplicate at offsets 17 and 18 in partition 0. |
+| Local API latency | 20 timed order requests per condition. Kafka up measured 151.42 ms median and 280.87 ms p95. Kafka down measured 25.80 ms median and 160.25 ms p95. The API used no Kafka connection in either phase. The fixed-order local test does not establish a causal latency effect. |
+
+The disposable database and Kafka topic were removed. The main outbox remained empty after test cleanup. All ten business-table fingerprints and historical artifact hashes matched, and all three services were healthy. Queue ordering applies to the earliest unpublished row for each order. Ambiguous acknowledgments and crash replay can still produce later duplicates in a partition. [Setup and limitations](LOCAL_DEVELOPMENT.md#order-events-and-workers) · [Experimental methodology and samples](../experiments/results/checkpoint_4.3/README.md)
+
+## Checkpoint 4.4 — Reliable and idempotent consumer processing
+
+Added an idempotent migration for `processed_events`, `simulated_notifications`, and `order_event_counters`. The notification and analytics roles use separate durable deduplication keys and apply each event's effect in the same transaction as its marker. The worker leaves offsets uncommitted during transient failure, retries with backoff capped at 60 seconds, and commits a partition's next offset after processing, deduplication, or acknowledged dead-letter delivery.
+
+| Verification | Observed result |
+| --- | --- |
+| Focused tests | 7 passed. Eight concurrent analytics attempts for one event produced one increment. A deferred constraint failure rolled back the marker and notification, and a retry succeeded after the constraint was satisfied. |
+| Crash and duplicate replay | The notification subprocess exited with code 24 immediately after PostgreSQL commit. One notification and its marker were durable, with no group offset committed. The two workers later logged three duplicate skips across crash replay and a second source copy. |
+| Invalid record and DLQ outage | Both groups stayed at next offset 2 while the isolated DLQ was absent. Once it was created, they dead-lettered offset 2 and processed the valid record at offset 3. Both advanced to next offset 4. The two dead letters preserved the same original binary key, value, and headers. |
+| PostgreSQL outage and recovery | Temporarily disabled connections to the disposable database and terminated its two worker sessions. Both groups stayed at next offset 4 while the connection failures were retried. After restoration, both committed offset 5. |
+| Durable effects | The five-record stream ended with 3 notifications, 3 analytics increments across two event types, and 3 processed markers per role. The valid records after the poison message and database outage were accounted for. |
+| Regression and preservation | All 102 tests passed in 47.479 seconds with Kafka stopped, including all 95 prior tests. `pip check` and compilation passed. Business and outbox snapshots and historical benchmark hashes matched. The main consumer tables remained empty, and the test database and topics were removed. |
+
+The default dead-letter topic has one partition and one replica. A worker that loses its partition or encounters an uncertain offset commit stops so replay can begin from Kafka's stored position. Successful PostgreSQL writes remain durable across replay. Invalid records can reach the dead-letter topic more than once across roles or after an acknowledgment-to-commit interruption. [Setup and worker commands](LOCAL_DEVELOPMENT.md#order-events-and-workers) · [Live experiment and raw results](../experiments/results/checkpoint_4.4/README.md)
+
+## Post-4.4 worker package cleanup
+
+The outbox relay and order event consumer moved from `experiments/` to [`app/workers/`](../app/workers/). Both worker source files matched their pre-move hashes. Benchmarks, verification scripts, infrastructure demonstrations, and results remain in `experiments/`. Automated tests remain in `tests/`. The import audit found no application imports from either directory. Compose continues to run PostgreSQL, Redis, and Kafka, while workers run as separate host processes.
+
+- All 102 tests passed in 35.565 seconds. Dependency and Python compilation checks passed.
+- A live smoke test used a disposable PostgreSQL database, Kafka topics, and consumer groups. An HTTP order returned `201`, the relay published its `ORDER_PLACED` event at partition 0, offset 0, and both consumer groups committed next offset 1. The database recorded one notification and one analytics increment. All three worker processes exited cleanly, and the smoke resources were removed.
+- Snapshots of all 14 existing database tables and total menu stock matched before and after verification. All 13 historical result files matched their pre-move hashes.
+
+[Worker commands](LOCAL_DEVELOPMENT.md#order-events-and-workers) · [Codebase guide](CODEBASE_GUIDE.md)
+
+## Checkpoint 4.5 — API-level idempotency
+
+Direct orders and checkout accept an optional `Idempotency-Key`. PostgreSQL reserves the key per customer and operation, then commits the original `201` response snapshot with the business changes and optional outbox row. An identical request replays that snapshot. Changed inputs for a completed key return `409`. Checkout fingerprints the payment outcome before reading the cart. Keys have no automatic expiry, and identity comes from the supplied demonstration customer ID.
+
+| Verification | Observed result |
+| --- | --- |
+| Migration | Applied twice through `database.setup_db`. Both runs inserted zero seed rows. |
+| Direct-order concurrency | Both requests reached PostgreSQL lock waits before a test-held menu row lock was released. They returned identical `201` responses 23.4 ms after release in the regression run. One order and one outbox event persisted. Stock decreased by the quantities of one purchase. |
+| Checkout concurrency | The same two-request method returned identical `201` responses 25.0 ms after release. One order, one payment, one stock deduction, one outbox event, and an empty cart were observed. A later request replayed from the saved response. These timings are local observations from lock release to both responses, with no throughput measurement. |
+| Failure and replay | A simulated response failure after commit replayed the original `PLACED` snapshot even after acceptance. A constraint forced the response write to fail after order and outbox insertion, rolling back the key, inventory, order and event. The retry returned `201`. |
+| Other focused checks | Payload conflicts, customer and operation isolation, key validation, missing customers, declined checkout and unkeyed requests passed. |
+| Regression and preservation | All 109 tests passed in 47.896 seconds, including the prior 102 and 7 new tests. Dependency and compilation checks passed. All 14 existing table snapshots and 13 historical result hashes matched. No test idempotency records remained. |
+
+[API examples and retention](LOCAL_DEVELOPMENT.md#retrying-order-placement-and-checkout) · [Transaction walkthrough](CODEBASE_GUIDE.md#api-idempotency)
+
+## Checkpoint 5.1 — Delivery partner foundation
+
+The migration creates standalone delivery partner records with generated IDs, an `OFFLINE` default, a constrained availability state, and an optional location with a database timestamp. It adds nullable coordinates to restaurants with a constraint requiring a complete pair. Coordinate bounds match Redis GEO. Restaurant responses keep their existing fields.
+
+The five partner endpoints support registration, ordered listing, detail, availability, and location. Availability writes check `BUSY` while holding a PostgreSQL row lock. Location updates replace the pair and timestamp together. PostgreSQL is authoritative for availability and the latest known location.
+
+- The migration applied twice through `database.setup_db`. Both runs inserted zero seed rows.
+- Eight focused tests covered registration, reads, valid and rejected transitions, location replacement and validation, missing partners, and database constraints. In the concurrency test, two availability requests waited on the locked row. Both received `409` after a simulated assignment committed `BUSY`, and the partner remained `BUSY`.
+- The first full run exposed a restaurant test fixture that read every database column for comparison with the public HTTP response. The fixture now selects only the public fields, and the response comparison remains exact.
+- The rerun passed all 117 tests in 50.494 seconds, including all 109 previous tests. Dependency and compilation checks passed. Snapshots matched across 15 existing tables, excluding the two new restaurant columns, which remained unset. All 13 historical result hashes matched, and no partner test rows remained.
+
+[API examples](LOCAL_DEVELOPMENT.md#delivery-partners) · [Codebase walkthrough](CODEBASE_GUIDE.md#delivery-partners)
+
+## Checkpoint 5.2 — Redis GEO and delivery assignment
+
+The migration adds a monotonic partner location version and delivery assignments. Redis indexes committed locations using an atomic version check. A standalone command reconciles the index from PostgreSQL. Assignment searches Redis at 5, 10 and 15 km, verifies candidates against PostgreSQL, then falls back to the database search if needed. The default freshness threshold is 30 seconds.
+
+The explicit order assignment endpoint takes row locks in PostgreSQL and atomically changes the selected partner to `BUSY`. Uniqueness protects one assignment per order and one active assignment per partner. Delivery completes the active assignment and releases the partner in the order transition transaction.
+
+- Both eight-request races returned one `201` and seven `409` responses, with zero duplicate active assignments. One race used eight orders and one partner. The other used one order and two partners.
+- The integration tests covered all three radii, unavailable and stale partners, reversed Redis write order, injected Redis connection failures, stale indexed distances, rebuilding emptied index keys, and forced rollbacks during assignment and delivery completion.
+- The benchmark used 10,000 synthetic partners and 150 measured searches per path after 20 warm-ups. Median and p95 were 2.1939 and 2.8991 ms for Redis GEO alone, 4.3451 and 5.7214 ms for Redis with PostgreSQL verification, and 4.6755 and 7.4185 ms for PostgreSQL alone.
+- All 125 tests passed in 57.114 seconds, including the 117 prior tests. The migration ran twice with zero seed inserts. Snapshots matched across 16 existing tables, excluding the new location version column, and all 13 historical result hashes matched.
+
+[API and rebuild commands](LOCAL_DEVELOPMENT.md#delivery-assignment) · [Codebase walkthrough](CODEBASE_GUIDE.md#delivery-assignment) · [Methodology and raw benchmark data](../experiments/results/checkpoint_5.2/README.md)
+
+## Checkpoint 5.3 — Automatic delivery assignment
+
+The delivery-assignment consumer uses the existing order event topic and DLQ. A READY event's processed marker and job commit together before its Kafka offset advances. The job has a unique order key and is staged only when the current order can still be assigned. Workers claim due rows with `SKIP LOCKED` and a time-limited token. They release the claim transaction before Redis discovery and check the token inside the assignment transaction. Both manual and automatic assignment complete the job atomically with reserving the partner.
+
+| Verification | Observed result |
+| --- | --- |
+| Migration | Applied twice with zero seed inserts. |
+| Retry and contention | Tests exercised duplicate READY events, capped 2/4/4-second retries under a test cap of 4 seconds, expired claims and fencing, Redis fallback, stale orders, and assignment rollback. Four job workers and a manual request competed for four orders and produced four distinct active assignments. |
+| Kafka outage | The API accepted READY while the experimental relay pointed to an unreachable address. After restoring the broker endpoint, two READY jobs were staged before the assignment worker started. |
+| Crash and PostgreSQL recovery | A subprocess exited at code 23 after claiming a job. A replacement worker hit a pool timeout while the disposable database rejected new connections and then recovered the job on attempt 2. |
+| End-to-end latency | Sequential sample of seven orders had 444.513 ms median and 475.626 ms p95. The burst of 24 had 647.453 ms median and 816.626 ms p95. Across the timed, setup and recovery phases, 34 active assignments had 34 distinct partners. |
+| Regression and preservation | All 133 tests passed in 63.329 seconds, including all 125 previous tests. Dependency and compilation checks passed. All 17 existing table snapshots and 15 historical artifact hashes matched. No test jobs, schemas, benchmark databases, topics or groups remained. |
+
+Retries can continue while an order is READY with no partner or missing restaurant coordinates. A worker that crashes may leave a claim unavailable until its lease expires. The local measurements include polling delay and use synthetic nearby couriers. [Startup commands and limits](LOCAL_DEVELOPMENT.md#automatic-delivery-assignment) · [Codebase walkthrough](CODEBASE_GUIDE.md#automatic-delivery-assignment) · [Experiment and raw samples](../experiments/results/checkpoint_5.3/README.md)
+
+## Checkpoint 5.4 — Live delivery tracking
+
+The opt-in loopback HTTP and WebSocket routes read the latest active assignment from PostgreSQL. Location writes and delivery transitions send order-specific Redis notifications after commit. Each socket subscribes before taking its first snapshot, filters duplicate snapshots using the location version and status, and periodically rereads PostgreSQL. Delivery sends an end message without coordinates and releases the socket subscription.
+
+| Verification | Observed result |
+| --- | --- |
+| Tracking integration | Seven focused tests covered local request boundaries, missing and inactive orders, multiple subscribers, the subscribe/snapshot race, reordered notifications, reconnects, Redis failures, completion, and cleanup with a stalled sender. |
+| Separate processes | Two loopback Uvicorn processes delivered identical versions to both subscribers. A third process with an unreachable Redis endpoint successfully updated PostgreSQL and refreshed its socket by polling. Both original sockets closed on delivery and the channel had zero subscribers afterward. |
+| Local latency | 50 PATCH-to-remote-WebSocket samples after 10 warm-ups measured 15.2272 ms median and 17.1755 ms p95. |
+| Regression and preservation | All 140 tests passed in 53.928 seconds, including 133 prior tests. All 18 existing table snapshots and 17 historical result hashes matched. No disposable database remained, and dependency and compilation checks passed. |
+
+[Startup and protocol](LOCAL_DEVELOPMENT.md#live-delivery-tracking) · [Codebase walkthrough](CODEBASE_GUIDE.md#live-delivery-tracking) · [Benchmark and raw samples](../experiments/results/checkpoint_5.4/README.md)
+
+## Phase 6 — Authentication and authorization
+
+Added role-linked accounts, Argon2id password handling, expiring JWTs, customer registration, trusted local provisioning, and Redis throttling for password endpoints. Protected routes derive identity from the account and enforce ownership and role boundaries. Order pickup and completion require the assigned rider. Tracking stays local and requires an order-scoped session cookie. The main worktree's API now diagnoses a missing `user_accounts` migration during startup.
+
+| Verification | Observed result |
+| --- | --- |
+| Isolated migration | PostgreSQL 17.11. Applied the account migration twice with preexisting customer, restaurant, and rider fixtures. Their rows matched afterward. API startup rejected the unmigrated schema with the setup command and passed after the migration. Admin provisioning was exercised with a simulated terminal prompt. |
+| Focused and full regression | All 13 focused authentication and tracking tests passed. All 146 tests passed in 86.804 seconds, including the previous 140. Tests covered throttling, Redis failure, expired or invalid JWTs, role escalation, resource access, rider-only completion, customer-scoped idempotency, and authenticated WebSocket expiry and cleanup. |
+| Authenticated worker experiments | The real Kafka pipeline completed 34 assignments for authenticated restaurant transitions with zero duplicate active partners. Kafka outage recovery and a worker claim recovery still worked. The tracking client completed 50 measured cross-process updates after 10 warm-ups, recovered through database polling when Redis was unavailable, and ended with zero subscribers. |
+| Normal database | Applied setup after the isolated verification passed. All 18 preexisting tables matched their before snapshots. The new table was empty. API startup, public health, and the protected-route `401` smoke check passed with a temporary process key. All 19 historical result hashes matched. The isolated regression database was removed. |
+
+The default access token is valid for 15 minutes. Logout consists of discarding client credentials. An already-open tracking connection can continue until delivery or token expiry after account removal. [Setup, token behavior and permissions](LOCAL_DEVELOPMENT.md#authentication-and-local-provisioning) · [Code paths](CODEBASE_GUIDE.md#authentication-and-authorization)
+
+## Phase 7 — Observability and performance testing
+
+Added private Prometheus scraping and structured application logs with request correlation. HTTP metrics use route templates. Process counters and gauges are scraped separately, and one API process can collect the shared outbox and job snapshots. Publication, assignment and Kafka outcome counters follow the corresponding commit or acknowledgment boundary. The optional Compose profile provisions a Grafana datasource and dashboard.
+
+| Verification | Observed result |
+| --- | --- |
+| Regression | All 149 tests passed in 49.688 seconds, including all 146 Phase 6 tests. Tests verified scrape access, normalized paths, request ID logging, cache outcomes, outbox counters, and WebSocket gauge cleanup. |
+| Prometheus and Grafana | Scraped seven processes, including two APIs and five workers. Prometheus returned nine Kafka lag series and one database snapshot. Grafana loaded 16 panels and its provisioned datasource returned data. |
+| HTTP load | At 12 concurrent clients, warm and uncached reads reached 1,320.42 and 1,060.47 requests/s, respectively, with zero unexpected errors. A 60-request order burst yielded 12 orders, 48 expected inventory conflicts, and zero remaining stock. |
+| Outage and delivery | Redis unavailability preserved reads and orders with valid access tokens, and login returned `503`. The Kafka outage experiment recovered pending work and produced 34 distinct active assignments. Cross-process tracking measured 10.74 ms median, 15.35 ms p95, and 85.95 ms p99. |
+
+Results record a short local workload with disposable data. [Reproduction, machine details and raw samples](../experiments/results/phase_7/README.md) · [Local observability setup](LOCAL_DEVELOPMENT.md#local-observability)
+
+## Checkpoint 8.1 — Frontend and end-to-end integration
+
+Added one React and TypeScript app with customer, restaurant, delivery partner, and admin workspaces. The backend adds three authorized read endpoints for restaurant orders, the current rider's active assignment, and recent admin orders. Existing endpoints still own checkout, order transitions, assignment, and location writes. The Vite proxy translates the order-scoped tracking cookie path to the browser-visible `/api` path for authenticated WebSockets.
+
+| Verification | Observed result |
+| --- | --- |
+| Frontend checks | TypeScript, ESLint, and the production build passed. All 3 frontend unit tests passed. |
+| Backend regression | All 151 tests passed in 103.718 seconds, including all 149 previous tests and 2 new workspace integration tests. |
+| Real Chrome demo | One end-to-end test passed in 42.8 seconds overall, with a 19.1-second browser test. Five isolated browser sessions exercised the four roles and cross-customer access. The workflow covered a declined payment, successful checkout, restaurant preparation, automatic assignment, pickup, live map updates, and delivery. |
+| Delivery audit | The disposable database recorded 6 published outbox events, 1 consumed READY event, 2 GPS writes, a completed assignment, and the rider back to `AVAILABLE`. |
+| Preservation | All 19 regular database table snapshots matched. Tracked benchmark files matched Git and none of the 23 historical result files had a newer modification time. No disposable database or generated account credential file remained. |
+
+Tracking is local-only. Map tiles require internet access and the simulator uses a synthetic pickup-area path without road routing. [Startup, demo and screenshots](../frontend/README.md)
+
+## Checkpoint 8.2 — Containerized runtime, Nginx and CI
+
+The manual demo was shut down and its database, Redis keys, Kafka resources and credentials were removed before implementation. The new runtime Compose overlay keeps the host-development configuration and volumes separate. One non-root Python image runs both APIs, migrations and the five workers. The frontend image serves static assets and proxies API and WebSocket traffic through Nginx. The balanced profile adds a second API. The observability profile scrapes internally and only the primary API reports shared database backlog.
+
+| Verification | Observed result |
+| --- | --- |
+| Builds and regressions | Both Docker images built. All 151 backend tests passed on Windows in 82.482 seconds and in the Linux image in 49.717 seconds. Three Kafka demo messages were published and consumed in the Linux smoke test. TypeScript, lint, 3 frontend unit tests and the production build passed. |
+| Packaged browser workflow | All four roles completed checkout through delivery in Chrome. One test passed in 23.0 seconds overall. Its WebSocket received a location write handled by the other replica. The database showed delivery completed, rider available, and six published events. |
+| Replicas and concurrency | One JWT worked across both replicas. The shared limiter admitted 4 and rejected 8 despite differing forwarded headers. The inventory burst returned 3 successes and 9 conflicts with stock zero. Eight idempotent requests created one order and one outbox row. The assignment race returned 1 success and 5 conflicts with no duplicate active rider. |
+| Recovery and persistence | Pending assignment work recovered after a worker restart. An order committed with Kafka stopped and its outbox event published after recovery. Both replicas handled reads during Redis outage. PostgreSQL order totals, Kafka end offsets, and six replayed Kafka event payloads survived ordinary restarts. The packaged stack also restarted in single-API mode. |
+| Observability and CI | All 7 internal scrape targets were up, Grafana loaded 16 panels, and one API supplied the shared snapshot. The GitHub Actions workflow passed local actionlint validation. It has not been executed on GitHub. |
+| Preservation | All 19 normal database table snapshots matched. The 23 existing result files and 56 pre-existing Docker volumes were preserved. Both disposable Compose projects and their generated credentials were removed. |
+
+The stack remains loopback-only and uses a single PostgreSQL server and Kafka broker. [Startup and maintenance](../README.md#containerized-dispatch) · [Runtime experiment and results](../experiments/results/checkpoint_8.2/README.md) · [Code path guide](CODEBASE_GUIDE.md#container-startup-and-request-routing)
+
+## Checkpoint 8.3.1 — Repository preparation
+
+The README now leads with application screenshots, the runtime architecture, execution flows, and measured results. Detailed host commands and API examples moved to the [host development guide](LOCAL_DEVELOPMENT.md). A real dashboard capture used disposable browser traffic. The application, historical experiments, and existing benchmark outputs were preserved.
+
+The existing commit email metadata was replaced with the maintainer’s GitHub noreply address with approval. The repository audit reviewed publishable paths, both historical commits, screenshot content, and local credential exclusions. The packaged browser flow passed again and crossed API replicas during tracking. [GitHub Actions runs](https://github.com/matru777/dispatch/actions)
