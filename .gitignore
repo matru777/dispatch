@@ -44,3 +44,4 @@ Desktop.ini
 # Local review export and ad hoc benchmark reruns
 /dispatch_codebase_review.zip
 /experiments/results/phase7-*-local.json
+/docs/PROGRESS.local.md

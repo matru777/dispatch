@@ -38,7 +38,7 @@ Use realistic fictional restaurants and menus and simulated participants initial
 - Use triple-quoted multiline strings for nontrivial SQL. Put major clauses on separate lines, uppercase keywords, name aliases by role, and indent subqueries, conditional updates, and upserts consistently. Keep simple statements on one line when they remain easy to scan, and bind data through parameters.
 - Keep transaction boundaries, lock order, validation, timeout handling, and rollback visible. Preserve PostgreSQL operations that enforce invariants atomically. Report correctness issues separately when a checkpoint is limited to refactoring.
 - Use short comments, generally one to five words, above important functions or workflow blocks when they help navigation. Give a brief reason when a transaction boundary, lock, or other correctness requirement would be easy to miss. Let descriptive names and code explain routine syntax.
-- Update the [codebase guide](docs/CODEBASE_GUIDE.md) when files or execution flows move.
+- Update the [architecture guide](docs/ARCHITECTURE.md) when files or execution flows move.
 - Before completing each checkpoint, review new and changed code for readability, unnecessary complexity, modularity, SQL formatting, and meaningful comments. Apply this review to backend, infrastructure, experiments, and frontend work as the project grows.
 
 ## Roadmap
